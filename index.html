@@ -1,0 +1,2810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="bauhaus">
+  <title>German A1 Mastery Studio · Interactive Curriculum</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #f5f0e8;
+      --surface-container-low: #f2ede5;
+      --surface-container: #eee9e0;
+      --surface-container-high: #e8e3da;
+      --on-surface: #1a1a1a;
+      --on-surface-variant: #4a4a4a;
+      --outline: #1a1a1a;
+      --outline-variant: #d0cbc3;
+      --primary: #1a1a1a;
+      --on-primary: #ffffff;
+      --primary-container: #ffcc00;
+      --on-primary-container: #1a1a1a;
+      --secondary: #e63b2e;
+      --tertiary: #0055ff;
+      --on-tertiary: #ffffff;
+      --error: #cc0000;
+      --on-error: #ffffff;
+      --data-1: #e63b2e;
+      --data-2: #0055ff;
+      --data-3: #1a1a1a;
+      --data-4: #9a7300;
+      --data-context: #b5afa5;
+      --font-headline: 'Space Grotesk', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Space Grotesk', sans-serif;
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+      --border-thick: 3px solid var(--outline);
+      --border-medium: 2px solid var(--outline);
+      --offset-shadow: 5px 5px 0 var(--outline);
+      --offset-shadow-sm: 3px 3px 0 var(--outline);
+      --rule-heavy: 6px solid var(--outline);
+      --positive: #166534;
+      --on-positive: #ffffff;
+      --positive-bg: #dcfce7;
+      --warning: #854d0e;
+      --warning-bg: #fef9c3;
+      --error-bg: #fee2e2;
+      --focus: var(--tertiary);
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.5rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.625rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .app-shell {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .masthead {
+      border-top: var(--rule-heavy);
+      border-bottom: var(--border-thick);
+      padding: var(--space-lg) 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: end;
+    }
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      margin-bottom: var(--space-sm);
+    }
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-sm);
+    }
+    .kicker-blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .title mark {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding-inline: var(--space-xs);
+    }
+    .lead {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      justify-content: flex-end;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--primary);
+      color: var(--on-primary);
+      transform: translate(-1px, -1px);
+    }
+    .btn:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: none;
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn-blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+    .btn-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: none;
+      transform: translate(2px, 2px);
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .block {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+    }
+    .kpi-card {
+      padding: var(--space-md);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      background: var(--surface-container-low);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .kpi-card.accent-yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .kpi-card.accent-red-top {
+      border-top: var(--space-sm) solid var(--secondary);
+    }
+    .kpi-card.accent-blue-top {
+      border-top: var(--space-sm) solid var(--tertiary);
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+    .kpi-card.accent-yellow .kpi-label { color: var(--on-primary-container); }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.03em;
+    }
+    .kpi-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .kpi-card.accent-yellow .kpi-sub { color: var(--on-primary-container); }
+
+    /* Main 2-col layout */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(260px, 310px) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Sequential 12-module rail */
+    .module-rail {
+      border: var(--border-thick);
+      background: var(--surface-container);
+      box-shadow: var(--offset-shadow);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .rail-header {
+      border-bottom: var(--border-thick);
+      padding-bottom: var(--space-sm);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .rail-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 0;
+    }
+    .mod-nav-btn {
+      width: 100%;
+      text-align: left;
+      display: grid;
+      grid-template-columns: 36px minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+      align-items: center;
+      padding: var(--space-sm);
+      min-height: 48px;
+      border: var(--border-medium);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .mod-nav-btn:hover {
+      background: var(--surface-container-high);
+      transform: translate(-2px, 0);
+    }
+    .mod-nav-btn.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--border-thick);
+      box-shadow: var(--offset-shadow-sm);
+    }
+    .mod-num {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.875rem;
+      background: var(--primary);
+      color: var(--on-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 28px;
+      width: 34px;
+    }
+    .mod-nav-btn.is-active .mod-num {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+    .mod-meta {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .mod-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.875rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .mod-sub {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .mod-nav-btn.is-active .mod-sub { color: var(--on-primary-container); }
+    .mod-status {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border: 2px solid var(--outline);
+      background: var(--background);
+    }
+    .mod-status.done {
+      background: var(--positive);
+      color: var(--on-positive);
+    }
+
+    /* Workspace */
+    .workspace {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .section-open {
+      border-top: var(--space-sm) solid var(--tertiary);
+      border-left: var(--border-thick);
+      border-right: var(--border-thick);
+      border-bottom: var(--border-thick);
+      background: var(--surface-container-low);
+      box-shadow: var(--offset-shadow);
+      padding: var(--space-lg);
+    }
+    .section-open.accent-red { border-top-color: var(--secondary); }
+    .section-open.accent-yellow { border-top-color: var(--primary-container); }
+    .section-open.accent-black { border-top-color: var(--primary); }
+
+    .module-header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      border-bottom: var(--border-thick);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .module-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      letter-spacing: -0.02em;
+      margin: var(--space-xs) 0;
+      line-height: 1.1;
+    }
+
+    /* Sub-tabs inside module */
+    .subtab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    /* Grammar Tables & Cards */
+    .theory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .theory-card {
+      border: var(--border-medium);
+      background: var(--background);
+      padding: var(--space-md);
+    }
+    .theory-card h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0 0 var(--space-sm) 0;
+      padding-bottom: var(--space-xs);
+      border-bottom: var(--border-medium);
+    }
+    table.grammar-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+      margin-top: var(--space-sm);
+    }
+    table.grammar-table th {
+      background: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: var(--label-size);
+      letter-spacing: 0.06em;
+      text-align: left;
+      padding: var(--space-xs) var(--space-sm);
+      border-bottom: var(--border-thick);
+    }
+    table.grammar-table td {
+      padding: var(--space-xs) var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    .de-highlight {
+      font-weight: 700;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0 4px;
+    }
+    .callout-rule {
+      border-left: 6px solid var(--tertiary);
+      background: var(--surface-container);
+      padding: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .callout-rule strong { font-family: var(--font-headline); }
+
+    /* Interactive Diagram & Mind Map */
+    .diagram-stage {
+      border: var(--border-thick);
+      background: var(--background);
+      padding: var(--space-md);
+      overflow-x: auto;
+    }
+    .diagram-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      align-items: end;
+    }
+    .node-detail-panel {
+      margin-top: var(--space-md);
+      border: var(--border-medium);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-md);
+    }
+
+    /* Case Study Dialogue */
+    .dialogue-turn {
+      display: grid;
+      grid-template-columns: 110px minmax(0, 1fr);
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      align-items: start;
+    }
+    .dialogue-speaker {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-sm);
+      text-align: center;
+    }
+    .dialogue-speaker.alt {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+    .dialogue-de { font-weight: 600; font-size: 1rem; }
+    .dialogue-en { color: var(--on-surface-variant); font-size: 0.875rem; margin-top: 2px; }
+    .dialogue-note {
+      display: inline-block;
+      margin-top: 4px;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      background: var(--surface-container-high);
+      padding: 2px 6px;
+      border: 1px solid var(--outline);
+    }
+
+    /* Flip Flashcards */
+    .flashcard-wrap {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .flashcard-stage {
+      perspective: 1000px;
+      min-height: 240px;
+    }
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      min-height: 240px;
+      transition: transform var(--dur-short) var(--ease-in-out);
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+    .flashcard-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border: var(--border-thick);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .flashcard-back {
+      transform: rotateY(180deg);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .fc-term {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+    }
+
+    /* Quiz & Exam */
+    .quiz-card {
+      border: var(--border-thick);
+      background: var(--background);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-opt {
+      text-align: left;
+      padding: var(--space-md);
+      min-height: 48px;
+      border: var(--border-medium);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      gap: var(--space-sm);
+      align-items: flex-start;
+    }
+    .quiz-opt:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .quiz-opt.is-selected {
+      background: var(--primary-container);
+      border: var(--border-thick);
+      font-weight: 700;
+    }
+    .quiz-opt.is-correct {
+      background: var(--positive-bg);
+      border: 3px solid var(--positive);
+      color: var(--on-surface);
+    }
+    .quiz-opt.is-wrong {
+      background: var(--error-bg);
+      border: 3px solid var(--error);
+      color: var(--on-surface);
+    }
+    .rationale-box {
+      border-left: 6px solid var(--positive);
+      background: var(--surface-container);
+      padding: var(--space-md);
+    }
+    .rationale-box.wrong {
+      border-left-color: var(--error);
+    }
+
+    /* Progress Bar & Chart */
+    .bar-track {
+      width: 100%;
+      height: 16px;
+      border: var(--border-medium);
+      background: var(--background);
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--tertiary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .chart-box {
+      min-height: 220px;
+      border: var(--border-thick);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+    }
+
+    /* Input Styling */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .bauhaus-select, .bauhaus-input {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md) var(--space-xs) var(--space-sm);
+      border: none;
+      border-bottom: var(--border-thick);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+    }
+
+    .tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 8px;
+      border: var(--border-medium);
+      background: var(--surface-container-high);
+    }
+    .tag-blue { background: var(--tertiary); color: var(--on-tertiary); }
+    .tag-yellow { background: var(--primary-container); color: var(--on-primary-container); }
+
+    .footer-sources {
+      border-top: var(--rule-heavy);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-xl);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    @media (max-width: 900px) {
+      .masthead { grid-template-columns: 1fr; }
+      .top-actions { justify-content: flex-start; }
+      .page-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .app-shell { padding: var(--space-sm); }
+      .dialogue-turn { grid-template-columns: 1fr; }
+      .block, .section-open { padding: var(--space-md); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* =====================================================================
+       VISUAL REFRESH — editorial learning dashboard
+       Keeps the original Bauhaus palette, adds depth, hierarchy, and mobile polish.
+       ===================================================================== */
+    :root {
+      --background: #f7f8fb;
+      --surface-container-low: #ffffff;
+      --surface-container: #eef1f6;
+      --surface-container-high: #e3e8f0;
+      --on-surface: #172033;
+      --on-surface-variant: #5c6678;
+      --outline: #172033;
+      --outline-variant: #cbd3df;
+      --primary: #172033;
+      --primary-container: #ffd34f;
+      --secondary: #e4574f;
+      --tertiary: #3068e8;
+      --data-context: #aab5c5;
+      --rounded: 10px;
+      --rounded-lg: 18px;
+      --rounded-full: 999px;
+      --offset-shadow: 8px 8px 0 rgba(23, 32, 51, .14);
+      --offset-shadow-sm: 4px 4px 0 rgba(23, 32, 51, .12);
+      --rule-heavy: 5px solid var(--outline);
+      --border-thick: 2px solid var(--outline);
+      --border-medium: 1.5px solid var(--outline);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background:
+        radial-gradient(circle at 8% 0%, rgba(48,104,232,.10), transparent 28rem),
+        radial-gradient(circle at 96% 8%, rgba(255,211,79,.18), transparent 25rem),
+        var(--background);
+      color: var(--on-surface);
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .18;
+      background-image: radial-gradient(rgba(23,32,51,.22) .65px, transparent .65px);
+      background-size: 14px 14px;
+      mask-image: linear-gradient(to bottom, black, transparent 70%);
+      z-index: -1;
+    }
+    .app-shell { max-width: 1480px; padding: 24px clamp(14px, 3vw, 42px) 42px; gap: 22px; }
+    .masthead {
+      position: relative;
+      border: 0;
+      border-top: 8px solid var(--outline);
+      border-bottom: 1px solid var(--outline-variant);
+      padding: 26px 0 22px;
+      gap: 30px;
+    }
+    .masthead::after {
+      content: "";
+      position: absolute;
+      left: 0; bottom: -2px;
+      width: min(240px, 45%); height: 4px;
+      background: var(--tertiary);
+    }
+    .kicker-row { gap: 8px; margin-bottom: 14px; }
+    .kicker, .tag { border-radius: var(--rounded-full); }
+    .kicker { padding: 6px 11px; font-size: .68rem; letter-spacing: .12em; }
+    .title { max-width: 820px; font-size: clamp(2.25rem, 4.3vw, 4.6rem); line-height: .98; letter-spacing: -.055em; }
+    .title mark { border-radius: 7px; padding: 0 .14em .04em; box-shadow: 5px 5px 0 rgba(23,32,51,.12); }
+    .lead { font-size: 1rem; line-height: 1.7; max-width: 72ch; }
+    .top-actions { justify-content: flex-end; gap: 9px; align-self: center; }
+    .btn {
+      min-height: 42px;
+      padding: 9px 14px;
+      border-radius: var(--rounded-full);
+      box-shadow: var(--offset-shadow-sm);
+      transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+    }
+    .btn:hover:not(:disabled) { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 rgba(23,32,51,.16); }
+    .btn:active:not(:disabled) { transform: translate(3px,3px); box-shadow: none; }
+    .btn-active { border-color: var(--tertiary); box-shadow: inset 0 -3px 0 var(--tertiary), var(--offset-shadow-sm); }
+
+    .kpi-grid { gap: 14px; }
+    .kpi-card {
+      position: relative;
+      min-height: 128px;
+      padding: 18px;
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-shadow-sm);
+      overflow: hidden;
+    }
+    .kpi-card::after {
+      content: "";
+      position: absolute;
+      width: 74px; height: 74px;
+      right: -22px; bottom: -28px;
+      border: 12px solid rgba(255,255,255,.28);
+      border-radius: 50%;
+    }
+    .kpi-card.accent-yellow { background: linear-gradient(135deg, #ffd34f, #ffe89a); }
+    .kpi-value { font-size: clamp(2rem, 3vw, 2.8rem); }
+    .kpi-label { font-size: .68rem; }
+
+    .page-grid { grid-template-columns: minmax(255px, 325px) minmax(0, 1fr); gap: 24px; }
+    .module-rail {
+      position: sticky;
+      top: 16px;
+      max-height: calc(100vh - 32px);
+      overflow: auto;
+      border: 1px solid var(--outline-variant);
+      border-top: 5px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-shadow);
+      background: rgba(238,241,246,.88);
+      backdrop-filter: blur(12px);
+      padding: 15px;
+    }
+    .module-rail::-webkit-scrollbar { width: 8px; }
+    .module-rail::-webkit-scrollbar-thumb { background: #abb7c8; border-radius: 20px; }
+    .rail-header { padding: 3px 2px 13px; border-bottom: 1px solid var(--outline-variant); }
+    .rail-title { font-size: 1.05rem; }
+    .mod-nav-btn {
+      border: 1px solid var(--outline-variant);
+      border-radius: 12px;
+      background: rgba(255,255,255,.72);
+      padding: 9px;
+      transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+    }
+    .mod-nav-btn:hover { border-color: var(--tertiary); transform: translateX(3px); }
+    .mod-nav-btn.is-active { border: 2px solid var(--outline); box-shadow: 4px 4px 0 rgba(23,32,51,.12); }
+    .mod-num { border-radius: 8px; width: 42px; height: 30px; font-size: .73rem; }
+    .mod-status { border-radius: var(--rounded-full); padding: 3px 7px; font-size: .62rem; }
+
+    .workspace { gap: 24px; }
+    .section-open {
+      border: 1px solid var(--outline-variant);
+      border-top: 6px solid var(--tertiary);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-shadow);
+      padding: clamp(18px, 3vw, 32px);
+      background: rgba(255,255,255,.90);
+      backdrop-filter: blur(8px);
+    }
+    .section-open.accent-red { border-top-color: var(--secondary); }
+    .section-open.accent-yellow { border-top-color: var(--primary-container); }
+    .section-open.accent-black { border-top-color: var(--primary); }
+    .module-header-top { border-bottom: 1px solid var(--outline-variant); padding-bottom: 20px; margin-bottom: 20px; }
+    .module-title { font-size: clamp(1.55rem, 2.4vw, 2.15rem); }
+    .subtab-bar { gap: 9px; margin-bottom: 22px; padding-bottom: 2px; overflow-x: auto; }
+    .subtab-bar .btn { white-space: nowrap; }
+    .theory-grid { gap: 18px; }
+    .theory-card, .diagram-stage, .quiz-card, .chart-box {
+      border: 1px solid var(--outline-variant);
+      border-radius: 14px;
+      background: rgba(247,248,251,.85);
+    }
+    .theory-card { padding: 18px; }
+    .theory-card h3 { border-bottom: 2px solid var(--outline); }
+    table.grammar-table { font-size: .9rem; }
+    table.grammar-table th { background: #dce5f2; }
+    table.grammar-table td { padding: 9px 10px; }
+    .de-highlight { border-radius: 5px; }
+    .callout-rule, .rationale-box, .node-detail-panel { border-radius: 0 12px 12px 0; }
+    .callout-rule { background: #eaf0ff; }
+    .diagram-stage { padding: 18px; }
+    .dialogue-turn { padding: 12px 8px; border-bottom-color: var(--outline-variant); }
+    .dialogue-speaker { border-radius: var(--rounded-full); padding: 5px 9px; }
+    .dialogue-de { font-size: 1.05rem; }
+    .flashcard-face { border-radius: 18px; padding: clamp(24px, 5vw, 54px); }
+    .quiz-card { padding: 20px; gap: 16px; }
+    .quiz-opt { border: 1px solid var(--outline-variant); border-radius: 11px; background: #fff; transition: transform 150ms ease, border-color 150ms ease, background 150ms ease; }
+    .quiz-opt:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--tertiary); background: #f5f8ff; }
+    .bar-track { height: 14px; border: 1px solid var(--outline-variant); border-radius: var(--rounded-full); overflow: hidden; }
+    .bar-fill { background: linear-gradient(90deg, var(--tertiary), #63a1ff); }
+    .bauhaus-select, .bauhaus-input { border: 1px solid var(--outline-variant); border-radius: 10px; background: #fff; }
+    .tag { padding: 4px 9px; border-color: var(--outline-variant); }
+    .footer-sources { border-top: 1px solid var(--outline-variant); padding-top: 18px; margin-top: 18px; }
+
+    @media (max-width: 900px) {
+      .module-rail { position: static; max-height: none; }
+      .page-grid { gap: 18px; }
+      .masthead { grid-template-columns: 1fr; }
+      .top-actions { justify-content: flex-start; }
+    }
+    @media (max-width: 640px) {
+      .app-shell { padding: 12px 10px 28px; gap: 16px; }
+      .masthead { padding-top: 20px; }
+      .title { font-size: clamp(2.25rem, 13vw, 3.8rem); }
+      .lead { font-size: .92rem; }
+      .top-actions { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .top-actions .btn { width: 100%; padding-inline: 8px; font-size: .62rem; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .kpi-card { min-height: 112px; padding: 14px; }
+      .kpi-value { font-size: 1.65rem; }
+      .kpi-sub { font-size: .7rem; line-height: 1.35; }
+      .section-open { padding: 16px 13px; border-radius: 15px; }
+      .module-header-top { gap: 15px; }
+      .module-header-top > div:last-child { width: 100%; }
+      .module-header-top > div:last-child .btn { flex: 1; }
+      .subtab-bar { margin-right: -4px; padding-bottom: 8px; }
+      .theory-card { padding: 13px; }
+      .theory-grid { grid-template-columns: 1fr; }
+      .dialogue-turn { grid-template-columns: 1fr; gap: 7px; }
+      .dialogue-speaker { width: fit-content; }
+      .quiz-options { grid-template-columns: 1fr; }
+      table.grammar-table { min-width: 620px; }
+      .diagram-stage { overflow-x: auto; }
+      .diagram-stage svg { min-width: 700px; }
+    }
+
+
+    /* MOBILE FIX v2 — keep every generated section inside the device viewport */
+    html, body { width: 100%; max-width: 100%; overflow-x: hidden !important; }
+    .app-shell, #main-container, .page-grid, .workspace, .section-open, .module-rail,
+    .theory-grid, .theory-card, .quiz-card, .chart-box, .diagram-stage { min-width: 0 !important; max-width: 100%; }
+    .page-grid > *, .workspace > *, .section-open > *, .section-open .module-header-top > * { min-width: 0 !important; }
+    img, video, canvas, svg { max-width: 100%; }
+    pre, code { white-space: pre-wrap; overflow-wrap: anywhere; }
+    .theory-card { overflow: hidden; }
+    .theory-card > table, .section-open table { display: block; max-width: 100%; overflow-x: auto; }
+    .theory-card > table { width: 100%; }
+    .module-header-top, .subtab-bar, .top-actions { min-width: 0; }
+    .module-header-top > div { max-width: 100%; }
+    .module-title, .lead, .mod-name, .mod-sub, .tag, .kicker { overflow-wrap: anywhere; }
+    @media (max-width: 900px) {
+      .page-grid { display: flex !important; flex-direction: column; width: 100%; }
+      .module-rail, .workspace { width: 100%; }
+      .module-rail { overflow: visible; }
+      .mod-nav-btn { width: 100%; max-width: 100%; }
+      .workspace { display: flex; flex-direction: column; }
+    }
+    @media (max-width: 640px) {
+      .app-shell { width: 100%; padding-left: 10px; padding-right: 10px; }
+      .masthead, .kpi-grid, .page-grid, .section-open { width: 100%; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .kpi-card { min-width: 0; }
+      .module-header-top { display: flex; flex-direction: column; width: 100%; }
+      .module-header-top > div:last-child { display: flex; flex-wrap: wrap; width: 100%; }
+      .module-header-top > div:last-child .btn { min-width: 0; flex: 1 1 30%; }
+      .subtab-bar { width: 100%; max-width: 100%; overflow-x: auto; flex-wrap: nowrap; }
+      .subtab-bar .btn { flex: 0 0 auto; }
+      .theory-grid { grid-template-columns: minmax(0, 1fr) !important; }
+      .quiz-options { grid-template-columns: minmax(0, 1fr) !important; }
+      .dialogue-de, .dialogue-en { overflow-wrap: anywhere; }
+      .diagram-stage { width: 100%; overflow-x: auto; }
+      .diagram-stage svg { max-width: none; width: 760px; }
+    }
+
+  </style>
+
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#172033">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="German A1 Studio">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="masthead">
+      <div>
+        <div class="kicker-row">
+          <span class="kicker">CEFR Level A1</span>
+          <span class="kicker kicker-blue">12-Module Master System</span>
+          <span class="tag">Goethe / TELC / ÖSD Aligned</span>
+        </div>
+        <h1 class="title">German <mark>A1</mark> Comprehensive Grammar &amp; Fluency</h1>
+        <p class="lead">Sequential 12-module training synthesizing Netzwerk Neu A1, Menschen A1, Netzwerk Grammatik A1–B1, Themen und Grammatik, and CEFR A1 syntax architecture—complete with interactive diagrams, mind maps, 120 module board questions, clinical/practical case studies, flashcards, and a 50-question cumulative master exam.</p>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="btn btn-primary" id="btn-view-course" onclick="switchTopMode('course')">12 Modules</button>
+        <button type="button" class="btn" id="btn-view-dashboard" onclick="switchTopMode('dashboard')">Progress &amp; Mind Map</button>
+        <button type="button" class="btn btn-blue" id="btn-view-exam" onclick="switchTopMode('exam')">50-Q Master Exam</button>
+        <button type="button" class="btn" id="btn-reset-all" onclick="handleResetProgress(this)">Reset Progress</button>
+      </div>
+    </header>
+
+    <!-- KPI Dashboard Strip -->
+    <section aria-label="Progress Summary" class="kpi-grid">
+      <div class="kpi-card accent-yellow">
+        <span class="kpi-label">Overall A1 Mastery</span>
+        <span class="kpi-value" id="kpi-mastery">0%</span>
+        <span class="kpi-sub" id="kpi-mastery-sub">0 of 12 modules completed</span>
+      </div>
+      <div class="kpi-card accent-blue-top">
+        <span class="kpi-label">Module Quiz Accuracy</span>
+        <span class="kpi-value" id="kpi-quiz-acc">0%</span>
+        <span class="kpi-sub" id="kpi-quiz-sub">0 / 120 questions answered</span>
+      </div>
+      <div class="kpi-card accent-red-top">
+        <span class="kpi-label">Flashcards Mastered</span>
+        <span class="kpi-value" id="kpi-cards">0 / 96</span>
+        <span class="kpi-sub">Active recall spaced deck</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Cumulative Master Exam</span>
+        <span class="kpi-value" id="kpi-exam">—</span>
+        <span class="kpi-sub" id="kpi-exam-sub">50 questions · Pass ≥ 60% (30/50)</span>
+      </div>
+    </section>
+
+    <!-- Main Content Area -->
+    <main id="main-container"></main>
+
+    <footer class="footer-sources">
+      <strong>Synthesized Curriculum Sources:</strong> Netzwerk Neu A1 (Ernst Klett Sprachen), Menschen A1 Grammatikübersicht (Hueber Verlag), Netzwerk Grammatik A1 bis B1, Themen und Grammatik A1-Deutschkurs (Lektionen 1–12), and the German A1 Comprehensive Learning Framework (Goethe-Institut / TELC / ÖSD A1 specifications).
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 1. CURRICULUM DATA (12 MODULES + 120 BOARD MCQS + 96 FLASHCARDS + 12 CASES)
+    // =========================================================================
+    const MODULES = [
+      {
+        id: 1,
+        code: `L01`,
+        title: `Hallo! Guten Tag & Wie geht’s?`,
+        themes: `Greetings, introductions, alphabet, numbers 0–20, formal vs. informal address`,
+        accent: `accent-blue`,
+        grammarTables: [
+          {
+            title: `Present Tense Regular Verbs & sein / haben`,
+            note: `Verb stems take fixed endings: -e (ich), -st (du), -t (er/sie/es), -en (wir/sie/Sie), -t (ihr). Verbs ending in -ß (heißen) take -t in du-form.`,
+            headers: [`Pronoun`, `kommen`, `heißen`, `arbeiten`, `sein`, `haben`],
+            rows: [
+              [`ich`, `komme`, `heiße`, `arbeite`, `bin`, `habe`],
+              [`du`, `kommst`, `heißt`, `arbeitest`, `bist`, `hast`],
+              [`er/sie/es`, `kommt`, `heißt`, `arbeitet`, `ist`, `hat`],
+              [`wir`, `kommen`, `heißen`, `arbeiten`, `sind`, `haben`],
+              [`ihr`, `kommt`, `heißt`, `arbeitet`, `seid`, `habt`],
+              [`sie / Sie`, `kommen`, `heißen`, `arbeiten`, `sind`, `haben`]
+            ]
+          },
+          {
+            title: `Sentence Topology: V2 Rule & Question Types`,
+            note: `In declarative statements and W-Fragen, the conjugated verb MUST sit in Position 2. In Ja-/Nein-Fragen, the verb moves to Position 1.`,
+            headers: [`Clause Type`, `Position 1`, `Position 2 (VERB)`, `Rest / Subject`],
+            rows: [
+              [`Aussage (Statement)`, `Ich`, `heiße`, `Paco.`],
+              [`Aussage (Inverted)`, `Aus Österreich`, `komme`, `ich.`],
+              [`W-Frage (wer/wie/woher/wo)`, `Woher`, `kommst`, `du?`],
+              [`Ja-/Nein-Frage`, `—`, `Sprechen`, `Sie Deutsch?`]
+            ]
+          }
+        ],
+        ruleCallout: `Formality Register: Use "du" (+ first name, "Wie geht es dir?") with friends/children/family; use capitalized "Sie" (+ Herr/Frau + surname, "Wie geht es Ihnen?") with strangers, instructors, and professionals.`,
+        mindMap: {
+          center: `M01: First Contact`,
+          branches: [
+            { id: `v2`, label: `V2 Verb Rule`, detail: `Conjugated verb is ALWAYS Position 2 in statements (Ich komme aus Berlin) and W-questions (Wo wohnen Sie?).` },
+            { id: `pron`, label: `du vs. Sie`, detail: `Informal "du" (verb -st, dir) vs. Formal "Sie" (verb -en, Ihnen). Capital "Sie" always takes plural verb.` },
+            { id: `sein`, label: `sein & haben`, detail: `Irregular pillars: ich bin, du bist, er ist, wir sind; ich habe, du hast, er hat.` },
+            { id: `ques`, label: `W- vs. Ja/Nein`, detail: `W-Fragen start with wer/wie/wo/woher (verb pos 2). Yes/No questions start directly with the verb (Pos 1).` }
+          ]
+        },
+        caseStudy: {
+          title: `Clinical / Practical Case 01: University Registration Desk`,
+          context: `A new international student arrives at the Sprachenzentrum front desk in Hamburg.`,
+          turns: [
+            { sp: `Sekretärin`, alt: false, de: `Guten Tag! Wie heißen Sie bitte?`, en: `Good day! What is your name, please?`, tag: `Formal Sie + W-Frage (V2)` },
+            { sp: `Lukas`, alt: true, de: `Guten Tag! Ich heiße Lukas Weber. Und wie ist Ihr Name?`, en: `Good day! My name is Lukas Weber. And what is your name?`, tag: `Statement V2` },
+            { sp: `Sekretärin`, alt: false, de: `Mein Name ist Frau Klein. Woher kommen Sie, Herr Weber?`, en: `My name is Ms. Klein. Where do you come from, Mr. Weber?`, tag: `woher = origin` },
+            { sp: `Lukas`, alt: true, de: `Ich komme aus Österreich, aus Graz. Ich spreche Deutsch und Englisch.`, en: `I come from Austria, from Graz. I speak German and English.`, tag: `aus + city/country` },
+            { sp: `Sekretärin`, alt: false, de: `Wohnen Sie jetzt in Hamburg?`, en: `Do you live in Hamburg now?`, tag: `Ja/Nein-Frage (V1)` },
+            { sp: `Lukas`, alt: true, de: `Ja, ich wohne hier seit Montag. Tschüss und danke!`, en: `Yes, I have lived here since Monday. Bye and thanks!`, tag: `Affirmative Ja` }
+          ],
+          clinicalNote: `Diagnostic Check: Notice "Woher" asks for origin (answered with "aus"), whereas "Wo" asks for current static location (answered with "in").`
+        },
+        flashcards: [
+          { de: `Wie heißen Sie?`, en: `What is your name? (formal)`, note: `W-word (Pos 1) + verb (Pos 2) + Sie` },
+          { de: `Woher kommst du?`, en: `Where do you come from? (informal)`, note: `Answer with "Ich komme aus ..."` },
+          { de: `Wie geht es Ihnen?`, en: `How are you? (formal)`, note: `Dative pronoun "Ihnen" (formal)` },
+          { de: `Wie geht’s dir?`, en: `How are you? (informal)`, note: `Dative pronoun "dir" (informal)` },
+          { de: `ich bin / du bist / er ist`, en: `I am / you are / he is`, note: `Irregular verb "sein"` },
+          { de: `Sprechen Sie Deutsch?`, en: `Do you speak German? (formal)`, note: `Ja/Nein-Frage starts with Verb in Pos 1` },
+          { de: `arbeiten → du arbeitest`, en: `to work → you work`, note: `Stem ending in -t/-d inserts -e- before -st/-t` },
+          { de: `heißen → du heißt`, en: `to be named → you are named`, note: `Stem ending in -ß/-s/-z drops the s in -st` }
+        ],
+        quiz: [
+          { q: `Which sentence correctly follows the German V2 rule?`, opts: [`Aus Spanien ich komme.`, `Ich aus Spanien komme.`, `Aus Spanien komme ich.`, `Komme ich aus Spanien.`], ans: 2, rat: `In a declarative statement, the conjugated verb "komme" MUST occupy Position 2 regardless of whether the subject or prepositional phrase occupies Position 1.` },
+          { q: `Complete the formal question: "Wie ___ Sie?"`, opts: [`heißt`, `heißen`, `heiße`, `heißst`], ans: 1, rat: `Formal "Sie" always takes the -en plural verb ending ("heißen").` },
+          { q: `Which W-word asks for a person's country of origin?`, opts: [`Wo`, `Wer`, `Woher`, `Wie`], ans: 2, rat: `"Woher" means "where from" (origin), paired with "aus". "Wo" asks for static location ("in").` },
+          { q: `Select the correct 2nd-person singular (du) form of "arbeiten":`, opts: [`du arbeitst`, `du arbeitest`, `du arbeiten`, `du arbeite`], ans: 1, rat: `Verbs whose stem ends in -t or -d (arbeit-) insert an extra -e- in du/er/ihr forms for pronunciation: "du arbeitest".` },
+          { q: `Which question is a valid Ja-/Nein-Frage?`, opts: [`Wo wohnen Sie?`, `Wohnen Sie in Köln?`, `Sie wohnen in Köln?`, `Wer wohnt in Köln?`], ans: 1, rat: `A Ja-/Nein-Frage places the conjugated verb in Position 1 ("Wohnen Sie...").` },
+          { q: `How do you ask your professor "How are you?" politely?`, opts: [`Wie geht es dir?`, `Wie geht es du?`, `Wie geht es Ihnen?`, `Wie bist du?`], ans: 2, rat: `Formal register uses the dative pronoun "Ihnen" ("Wie geht es Ihnen?").` },
+          { q: `Complete: "Das ___ mein Kollege Paco und das ___ Anna."`, opts: [`ist / sind`, `ist / ist`, `sind / ist`, `bist / ist`], ans: 1, rat: `Both clauses have a singular 3rd-person subject ("Das"), requiring "ist".` },
+          { q: `Which conjugation of "sein" is INCORRECT?`, opts: [`ich bin`, `du bist`, `ihr sind`, `wir sind`], ans: 2, rat: `The 2nd-person plural (ihr) form of "sein" is "ihr seid", not "ihr sind".` },
+          { q: `What is the correct response to "Wo wohnst du?"`, opts: [`Ich wohne aus Wien.`, `Ich wohne in Wien.`, `Ich komme in Wien.`, `Ich bin Wien.`], ans: 1, rat: `Static residence ("wohnen") pairs with "in + city", whereas "kommen" pairs with "aus".` },
+          { q: `Choose the correct 2nd-person singular form of "heißen":`, opts: [`du heißst`, `du heiße`, `du heißt`, `du heißen`], ans: 2, rat: `Because the stem "heiß-" already ends in -ß, the -s of -st is dropped: "du heißt".` }
+        ]
+      },
+      {
+        id: 2,
+        code: `L02`,
+        title: `Freunde, Familie & Beruf`,
+        themes: `Professions, *-in* gender suffix, numbers to 1M, hobbies, languages, negation with nicht`,
+        accent: `accent-red`,
+        grammarTables: [
+          {
+            title: `Possessive Articles (Nom.) & Stem-Vowel Change (e → i)`,
+            note: `Possessives match the gender/number of the owned noun. Stem-vowel change (e→i) occurs ONLY in du and er/sie/es!`,
+            headers: [`Owner`, `Maskulin (Bruder)`, `Feminin (Schwester)`, `Plural (Eltern)`, `sprechen (e→i)`],
+            rows: [
+              [`ich`, `mein Bruder`, `meine Schwester`, `meine Eltern`, `ich spreche`],
+              [`du`, `dein Bruder`, `deine Schwester`, `deine Eltern`, `du sprichst`],
+              [`er/sie/es`, `— (see M06)`, `—`, `—`, `er/sie spricht`],
+              [`wir / ihr`, `unser / euer`, `unsere / eure`, `unsere / eure`, `wir sprechen / ihr sprecht`],
+              [`Sie (formal)`, `Ihr Bruder`, `Ihre Schwester`, `Ihre Eltern`, `Sie sprechen`]
+            ]
+          },
+          {
+            title: `Prepositions als/bei/in, Negation nicht & ja/nein/doch`,
+            note: `Use "doch" to contradict a negative question! Negate verbs/adverbs/cities with "nicht".`,
+            headers: [`Structure`, `Example`, `Function / Rule`],
+            rows: [
+              [`als + profession`, `Ich arbeite als Journalistin.`, `Indicates occupation (feminine adds -in; Arzt → Ärztin)`],
+              [`bei + employer`, `Ich arbeite bei X-Media.`, `Company or organization name`],
+              [`nicht (negation)`, `Wir leben nicht zusammen.`, `Negates verbs, adjectives, or prepositional phrases`],
+              [`doch (counter-yes)`, `Das ist nicht deine Frau? — Doch!`, `Contradicts a negatively phrased question`]
+            ]
+          }
+        ],
+        ruleCallout: `Profession Word Formation: Add "-in" to masculine job titles for women (der Journalist → die Journalistin). Monosyllabic nouns with a/o/u often take an Umlaut: der Arzt → die Ärztin, der Koch → die Köchin.`,
+        mindMap: {
+          center: `M02: Identity & Family`,
+          branches: [
+            { id: `poss`, label: `mein / dein / Ihr`, detail: `No ending before masc/neut singular (mein Mann, mein Kind); add -e before fem/plural (meine Frau, meine Kinder).` },
+            { id: `voc`, label: `Vokalwechsel e→i`, detail: `sprechen: du sprichst, er/sie spricht. Plural forms (wir/ihr/sie) keep original "e"!` },
+            { id: `job`, label: `als / bei / -in`, detail: `Ich arbeite als Ärztin bei Siemens in München. Feminine suffix -in (+ Umlaut if applicable).` },
+            { id: `doch`, label: `ja / nein / doch`, detail: `Positive Q → Ja/Nein. Negative Q ("Wohnst du nicht hier?") → "Doch" (Yes I do!) or "Nein" (No I don't).` }
+          ]
+        },
+        caseStudy: {
+          title: `Practical Case 02: Networking at a Tech Conference`,
+          context: `Valerie meets Dr. Kemal at a media symposium in Cologne.`,
+          turns: [
+            { sp: `Valerie`, alt: false, de: `Entschuldigung, arbeiten Sie nicht bei X-Media?`, en: `Excuse me, don't you work at X-Media?`, tag: `Negative Ja/Nein-Frage` },
+            { sp: `Kemal`, alt: true, de: `Doch! Ich arbeite dort als Informatiker. Und was machen Sie beruflich?`, en: `Yes, I do! I work there as a computer scientist. And what do you do professionally?`, tag: `doch counters negative Q` },
+            { sp: `Valerie`, alt: false, de: `Ich bin Journalistin. Mein Bruder arbeitet auch als Arzt in Köln.`, en: `I am a journalist. My brother also works as a doctor in Cologne.`, tag: `-in suffix + mein (masc)` },
+            { sp: `Kemal`, alt: true, de: `Toll! Spricht Ihre Schwester auch Deutsch?`, en: `Great! Does your sister also speak German?`, tag: `e→i stem change + Ihre (fem)` },
+            { sp: `Valerie`, alt: false, de: `Nein, sie spricht leider nicht Deutsch, nur Französisch.`, en: `No, unfortunately she doesn't speak German, only French.`, tag: `nicht negation` }
+          ],
+          clinicalNote: `Diagnostic Check: Using "Ja" after a negative question ("Arbeiten Sie nicht bei X-Media?") is ambiguous/incorrect in German—always use "Doch!" to affirm against a negative premise.`
+        },
+        flashcards: [
+          { de: `Ich arbeite als Ärztin.`, en: `I work as a female doctor.`, note: `als + profession; Arzt → Ärztin` },
+          { de: `Ich arbeite bei X-Media.`, en: `I work at X-Media.`, note: `bei + company/employer` },
+          { de: `du sprichst / er spricht`, en: `you speak / he speaks`, note: `Stem-vowel change e → i (ihr sprecht)` },
+          { de: `meine Eltern / dein Bruder`, en: `my parents / your brother`, note: `Plural takes -e; masc/neut takes no ending` },
+          { de: `Doch!`, en: `Yes, indeed! (after negative Q)`, note: `Counters "nicht" or "kein" in a question` },
+          { de: `Sie wohnt nicht in Köln.`, en: `She does not live in Cologne.`, note: `nicht negates location/verb` },
+          { de: `der Journalist → die Journalistin`, en: `male → female journalist`, note: `Standard feminine profession suffix -in` },
+          { de: `Ihr Name / Ihre Familie`, en: `Your name / Your family (formal)`, note: `Capitalized Ihr/Ihre for formal Sie` }
+        ],
+        quiz: [
+          { q: `Answer affirmatively to: "Wohnst du nicht in Berlin?"`, opts: [`Ja, ich wohne in Berlin.`, `Doch, ich wohne in Berlin.`, `Nein, ich wohne in Berlin.`, `Nicht, ich wohne in Berlin.`], ans: 1, rat: `"Doch" is required to say "yes" in contradiction to a negatively framed question containing "nicht" or "kein".` },
+          { q: `Choose the right possessive: "Ist das ___ Schwester?" (formal)`, opts: [`deine`, `Ihr`, `Ihre`, `meine`], ans: 2, rat: `"Schwester" is feminine, so the formal possessive "Ihr" must take the -e ending: "Ihre Schwester".` },
+          { q: `Complete: "Ich arbeite ___ Lehrerin ___ einer Sprachschule."`, opts: [`bei / als`, `als / in`, `als / bei`, `in / als`], ans: 2, rat: `"als" introduces the profession, and "bei" introduces the employer/organization.` },
+          { q: `Select the correct form of "sprechen" for "er":`, opts: [`er sprecht`, `er sprechet`, `er spricht`, `er sprechst`], ans: 2, rat: `"sprechen" has an e→i stem-vowel change in du (sprichst) and er/sie/es (spricht).` },
+          { q: `What is the feminine form of "der Arzt"?`, opts: [`die Arztin`, `die Ärztin`, `die Arzte`, `die Ärzte`], ans: 1, rat: `Monosyllabic professions with "a" typically add an Umlaut plus "-in": die Ärztin.` },
+          { q: `Where does "ihr" (you plural) show a stem-vowel change in "sprechen"?`, opts: [`ihr sprichst`, `ihr spricht`, `ihr sprecht (no change)`, `ihr spracht`], ans: 2, rat: `Stem-vowel changes in German present tense NEVER occur in the plural (wir, ihr, sie/Sie): "ihr sprecht".` },
+          { q: `Complete: "Das ist ___ Kind und das sind ___ Eltern." (my)`, opts: [`mein / meine`, `meine / mein`, `mein / mein`, `meine / meine`], ans: 0, rat: `"Kind" is neuter singular (mein Kind), while "Eltern" is plural (meine Eltern).` },
+          { q: `Which sentence negates correctly with "nicht"?`, opts: [`Wir nicht leben zusammen.`, `Wir leben zusammen nicht.`, `Wir leben nicht zusammen.`, `Nicht wir leben zusammen.`], ans: 2, rat: `"nicht" typically precedes the adverb or complement it negates ("nicht zusammen") after the V2 verb.` },
+          { q: `Complete: "___ ihr auch Spanisch?"`, opts: [`Spricht`, `Sprecht`, `Sprechen`, `Sprichst`], ans: 1, rat: `2nd-person plural "ihr" takes -t without vowel change: "Sprecht ihr".` },
+          { q: `How do you say "twenty-four" in German?`, opts: [`zwanzigvier`, `vierundzwanzig`, `vierzwanzig`, `zwanzig und vier`], ans: 1, rat: `German two-digit numbers from 21–99 read units before tens joined by "und": vierundzwanzig.` }
+        ]
+      },
+      {
+        id: 3,
+        code: `L03`,
+        title: `In der Stadt & Deutsch lernen`,
+        themes: `Articles (der/das/die, ein/eine, kein/keine), plurals, er/es/sie for objects, Komposita, Imperativ Sie`,
+        accent: `accent-yellow`,
+        grammarTables: [
+          {
+            title: `Definite, Indefinite & Negative Articles (Nominativ)`,
+            note: `Gender is grammatical, not biological. Every noun must be memorized with its article (der/das/die).`,
+            headers: [`Gender`, `Definite`, `Indefinite`, `Negative (kein)`, `Pronoun Replacement`],
+            rows: [
+              [`Maskulin ●`, `der Schlüssel`, `ein Schlüssel`, `kein Schlüssel`, `er (Er ist teuer.)`],
+              [`Neutrum ●`, `das Formular`, `ein Formular`, `kein Formular`, `es (Es ist neu.)`],
+              [`Feminin ●`, `die Briefmarke`, `eine Briefmarke`, `keine Briefmarke`, `sie (Sie ist klein.)`],
+              [`Plural ●`, `die Stifte`, `— (no indefinite)`, `keine Stifte`, `sie (Sie liegen hier.)`]
+            ]
+          },
+          {
+            title: `The 5 German Plural Formation Patterns & Komposita`,
+            note: `In compound nouns (Nomen + Nomen), the LAST noun determines the grammatical gender and plural!`,
+            headers: [`Plural Suffix`, `Singular Example`, `Plural Example`, `Kompositum Rule`],
+            rows: [
+              [`-e / ¨-e`, `der Stift / der Schrank`, `die Stifte / die Schränke`, `der Fisch + die Suppe = die Fischsuppe`],
+              [`-(e)n`, `die Briefmarke / Rechnung`, `die Briefmarken / Rechnungen`, `die Schokolade + der Kuchen = der Schokoladenkuchen`],
+              [`-s`, `das Sofa / das Auto`, `die Sofas / die Autos`, `Loanwords & vowel-ending nouns take -s`],
+              [`-er / ¨-er`, `das Bild / das Notizbuch`, `die Bilder / die Notizbücher`, `Common for neuter nouns`],
+              [`- / ¨- (zero)`, `der Kalender / der Schlüssel`, `die Kalender / die Schlüssel`, `Nouns ending in -er/-el/-en`]
+            ]
+          }
+        ],
+        ruleCallout: `Imperativ (Sie): Invert verb + Sie and end with an exclamation mark: "Gehen Sie geradeaus!" / "Sprechen Sie bitte langsam!" For "sein", use "Seien Sie bitte pünktlich!"`,
+        mindMap: {
+          center: `M03: Nouns & Articles`,
+          branches: [
+            { id: `art`, label: `der / das / die`, detail: `Indefinite: ein (m/n), eine (f). Plural has NO indefinite article (—), only negative "keine".` },
+            { id: `pron3`, label: `er / es / sie`, detail: `Der Tisch → Er. Das Bett → Es. Die Lampe → Sie. Die Bücher → Sie.` },
+            { id: `plur`, label: `5 Plural Endings`, detail: `-e/¨-e, -(e)n, -s, -er/¨-er, and zero (-/¨-). All plurals take "die".` },
+            { id: `komp`, label: `Komposita & Sie-Imp`, detail: `Last noun gives gender (die Wörter + das Buch = das Wörterbuch). Imperative Sie: Verb + Sie!` }
+          ]
+        },
+        caseStudy: {
+          title: `Practical Case 03: Classroom & Tourist Office Orientation`,
+          context: `A student asks for directions and classroom materials in Hamburg.`,
+          turns: [
+            { sp: `Student`, alt: false, de: `Entschuldigung, ist hier ein Bahnhof in der Nähe?`, en: `Excuse me, is there a train station nearby?`, tag: `ein Bahnhof (masc Nom)` },
+            { sp: `Passant`, alt: true, de: `Nein, hier ist kein Bahnhof. Aber da vorne ist eine U-Bahn-Station.`, en: `No, there is no train station here. But up ahead is a subway station.`, tag: `kein vs. eine` },
+            { sp: `Student`, alt: false, de: `Wie komme ich dorthin?`, en: `How do I get there?`, tag: `W-Frage` },
+            { sp: `Passant`, alt: true, de: `Gehen Sie 200 Meter geradeaus und biegen Sie links ab!`, en: `Go 200 meters straight ahead and turn left!`, tag: `Imperativ mit Sie` },
+            { sp: `Student`, alt: false, de: `Und der Fischmarkt? Ist er heute geöffnet?`, en: `And the fish market? Is it open today?`, tag: `der Fischmarkt → er` },
+            { sp: `Passant`, alt: true, de: `Nein, sonntags ist er geöffnet, heute leider nicht.`, en: `No, on Sundays it is open, today unfortunately not.`, tag: `Negation nicht` }
+          ],
+          clinicalNote: `Diagnostic Check: Never negate a noun with an indefinite article using "nicht" (*nicht ein Bahnhof). Always fuse it into "kein Bahnhof"!`
+        },
+        flashcards: [
+          { de: `Der Tisch → Er ist schön.`, en: `The table → It is nice.`, note: `Masculine objects use "er"` },
+          { de: `Das Bett → Es kostet 450 €.`, en: `The bed → It costs €450.`, note: `Neuter objects use "es"` },
+          { de: `Die Lampe → Sie ist neu.`, en: `The lamp → It is new.`, note: `Feminine objects use "sie"` },
+          { de: `Das ist kein Schlüssel.`, en: `That is not a key / no key.`, note: `kein negates indefinite/zero-article nouns` },
+          { de: `die Schokolade + der Kuchen`, en: `der Schokoladenkuchen`, note: `Last noun ("Kuchen") sets gender "der"` },
+          { de: `Sprechen Sie bitte langsam!`, en: `Please speak slowly! (formal)`, note: `Imperativ Sie = Infinitive + Sie` },
+          { de: `das Notizbuch → die Notizbücher`, en: `notebook → notebooks`, note: `Plural ending ¨-er` },
+          { de: `die Briefmarke → die Briefmarken`, en: `postage stamp → stamps`, note: `Feminine plural typically -(e)n` }
+        ],
+        quiz: [
+          { q: `Which pronoun correctly replaces "der Schrank" in: "___ kostet 300 Euro"?`, opts: [`Es`, `Sie`, `Er`, `Das`], ans: 2, rat: `"der Schrank" is masculine singular, so its personal pronoun replacement is "Er".` },
+          { q: `Determine the article of the compound noun: die Musik + das Geschäft = ?`, opts: [`der Musikgeschäft`, `die Musikgeschäft`, `das Musikgeschäft`, `den Musikgeschäft`], ans: 2, rat: `In German Komposita, the final component ("das Geschäft") determines the gender of the entire compound.` },
+          { q: `Negate: "Das ist eine Brille."`, opts: [`Das ist nicht eine Brille.`, `Das ist kein Brille.`, `Das ist keine Brille.`, `Das ist keine Brillen.`], ans: 2, rat: `"Brille" is feminine singular, requiring the feminine negative article "keine".` },
+          { q: `Which plural form is correct?`, opts: [`die Sofen`, `die Sofas`, `die Bilds`, `die Schränken`], ans: 1, rat: `Nouns ending in -a, -i, -o, -u (like das Sofa, das Auto) take the -s plural: "die Sofas".` },
+          { q: `Identify the correct formal Imperativ:`, opts: [`Sie gehen zum Bahnhof!`, `Geht Sie zum Bahnhof!`, `Gehen Sie zum Bahnhof!`, `Gehe Sie zum Bahnhof!`], ans: 2, rat: `Formal imperative places the verb in Position 1 followed immediately by "Sie".` },
+          { q: `How do you say "These are not pencils" (der Stift, Pl. die Stifte)?`, opts: [`Das sind nicht Stifte.`, `Das sind kein Stifte.`, `Das sind keine Stifte.`, `Das ist keine Stifte.`], ans: 2, rat: `Plural nouns with zero indefinite article negate with "keine": "Das sind keine Stifte."` },
+          { q: `Which pronoun replaces "die Lampe"?`, opts: [`er`, `es`, `sie`, `ihr`], ans: 2, rat: `Feminine nouns ("die Lampe") are replaced by "sie" ("it" for feminine objects).` },
+          { q: `What is the plural of "das Bild"?`, opts: [`die Bilde`, `die Bilden`, `die Bilder`, `die Bilds`], ans: 2, rat: `"das Bild" follows the -er plural pattern: "die Bilder".` },
+          { q: `What is the plural of "der Kalender"?`, opts: [`die Kalenders`, `die Kalender`, `die Kalendere`, `die Kalendern`], ans: 1, rat: `Masculine nouns ending in -er/-el/-en take zero ending in the plural: "die Kalender".` },
+          { q: `Which formal imperative uses the irregular verb "sein" properly?`, opts: [`Sind Sie ruhig!`, `Seid Sie ruhig!`, `Seien Sie ruhig!`, `Ist Sie ruhig!`], ans: 2, rat: `"sein" has the irregular formal imperative form "Seien Sie...!"` }
+        ]
+      },
+      {
+        id: 4,
+        code: `L04`,
+        title: `Guten Appetit! Essen & Trinken`,
+        themes: `Food, beverages, prices, dining out, Akkusativ (der→den), essen/nehmen/mögen/möchte`,
+        accent: `accent-black`,
+        grammarTables: [
+          {
+            title: `Akkusativ Case (Direct Objects after haben, brauchen, suchen, essen, nehmen)`,
+            note: `ONLY masculine singular changes in the Accusative: der → den, ein → einen, kein → keinen!`,
+            headers: [`Gender`, `Definite`, `Indefinite`, `Negative`, `Example Sentence`],
+            rows: [
+              [`Maskulin ●`, `den`, `einen`, `keinen`, `Sie hat den / einen / keinen Schlüssel.`],
+              [`Neutrum ●`, `das`, `ein`, `kein`, `Ich nehme das / ein / kein Formular.`],
+              [`Feminin ●`, `die`, `eine`, `keine`, `Er sucht die / eine / keine Briefmarke.`],
+              [`Plural ●`, `die`, `— (Nullartikel)`, `keine`, `Wir kaufen (—) Äpfel / keine Stifte.`]
+            ]
+          },
+          {
+            title: `Irregular Dining Verbs (essen, nehmen, mögen, möchte)`,
+            note: `"möchte" (would like) takes no -t ending in 1st & 3rd person singular (ich möchte, er möchte).`,
+            headers: [`Pronoun`, `essen (e→i)`, `nehmen (e→i+mm)`, `mögen`, `möchte (Polite Request)`],
+            rows: [
+              [`ich`, `esse`, `nehme`, `mag`, `möchte`],
+              [`du`, `isst`, `nimmst`, `magst`, `möchtest`],
+              [`er/sie/es`, `isst`, `nimmt`, `mag`, `möchte`],
+              [`wir / sie / Sie`, `essen`, `nehmen`, `mögen`, `möchten`],
+              [`ihr`, `esst`, `nehmt`, `mögt`, `möchtet`]
+            ]
+          }
+        ],
+        ruleCallout: `Nullartikel (Zero Article) for Uncountable Food & Plurals: "Ich trinke gern Kaffee." / "Ich kaufe Tomaten und Käse." Note that "sein" NEVER takes Accusative—it always pairs with Nominative ("Das ist ein Apfel" vs. "Ich esse einen Apfel").`,
+        mindMap: {
+          center: `M04: Accusative & Dining`,
+          branches: [
+            { id: `akk`, label: `der → den Shift`, detail: `Subject = Nominativ (Der Käse ist gut). Direct Object = Akkusativ (Ich kaufe den Käse / einen Salat).` },
+            { id: `nehem`, label: `essen & nehmen`, detail: `du isst / er isst; du nimmst / er nimmt (note double m!).` },
+            { id: `mogen`, label: `mag vs. möchte`, detail: `"Ich mag Kaffee" = general preference. "Ich möchte einen Kaffee" = polite order now.` },
+            { id: `null`, label: `Nullartikel`, detail: `Unspecified quantities and indefinite plurals omit the article: "Wir brauchen Brot und Bananen."` }
+          ]
+        },
+        caseStudy: {
+          title: `Practical Case 04: Ordering at a Munich Café`,
+          context: `Two friends order lunch and settle the bill with the server.`,
+          turns: [
+            { sp: `Kellner`, alt: false, de: `Guten Tag! Was möchten Sie bestellen?`, en: `Good day! What would you like to order?`, tag: `möchten V2` },
+            { sp: `Lena`, alt: true, de: `Ich möchte bitte einen Salat und eine Apfelschorle.`, en: `I would like a salad and an apple spritzer, please.`, tag: `einen (m Akk) / eine (f Akk)` },
+            { sp: `Kellner`, alt: false, de: `Gern. Und was nehmen Sie?`, en: `Gladly. And what will you have?`, tag: `nehmen (Sie)` },
+            { sp: `Tobias`, alt: true, de: `Ich nehme das Schnitzel. Aber ich esse keinen Käse — gibt es ein Dessert ohne Käse?`, en: `I'll take the schnitzel. But I don't eat cheese — is there a dessert without cheese?`, tag: `keinen (m Akk) / das (n Akk)` },
+            { sp: `Kellner`, alt: false, de: `Ja, wir haben einen Obstsalat. Der kostet 4,50 Euro.`, en: `Yes, we have a fruit salad. That one costs €4.50.`, tag: `Demonstrative "Der"` }
+          ],
+          clinicalNote: `Diagnostic Check: "Es gibt" (there is/are) ALWAYS triggers the Accusative case: "Gibt es hier einen Supermarkt?"`
+        },
+        flashcards: [
+          { de: `Ich habe einen Schlüssel.`, en: `I have a key.`, note: `haben + Akkusativ masculine (einen)` },
+          { de: `Ich esse keinen Fisch.`, en: `I eat no fish / don't eat fish.`, note: `der Fisch → keinen Fisch (Akk)` },
+          { de: `du nimmst / er nimmt`, en: `you take / he takes`, note: `nehmen changes e→i and h→m` },
+          { de: `du isst / er isst`, en: `you eat / he eats`, note: `essen stem ends in -ss` },
+          { de: `Ich möchte eine Suppe.`, en: `I would like a soup.`, note: `Polite ordering form (no -t on ich/er)` },
+          { de: `Ich mag keinen Tee.`, en: `I don't like tea.`, note: `mögen expresses general likes` },
+          { de: `Ich brauche Milch und Eier.`, en: `I need milk and eggs.`, note: `Nullartikel for uncountable / plural` },
+          { de: `Was kostet der Kaffee?`, en: `How much does the coffee cost?`, note: `der Kaffee is Nominative subject here` }
+        ],
+        quiz: [
+          { q: `Fill in the Accusative article: "Wir suchen ___ Supermarkt (der)."`, opts: [`der`, `ein`, `einen`, `dem`], ans: 2, rat: `"suchen" takes a direct object in Accusative. Masculine "der/ein" becomes "den/einen".` },
+          { q: `Select the correct form of "nehmen": "Max ___ eine Pizza."`, opts: [`nehmt`, `nimt`, `nimmt`, `nehme`], ans: 2, rat: `In 3rd-person singular, "nehmen" mutates to "nimmt" (with double m).` },
+          { q: `Which sentence uses Nominative (NOT Accusative)?`, opts: [`Ich trinke einen Saft.`, `Das ist ein Apfel.`, `Er kauft den Tisch.`, `Sie hat keinen Hund.`], ans: 1, rat: `The verb "sein" (ist) is a copula and ALWAYS takes Nominative on both sides: "Das ist ein Apfel."` },
+          { q: `Complete: "___ du gern Schokolade?"`, opts: [`Möchte`, `Magst`, `Möchtest`, `Mag`], ans: 1, rat: `For general preferences with "du", use "mögen" → "du magst".` },
+          { q: `Choose the correct negative article: "Er trinkt ___ Wein (der)."`, opts: [`kein`, `keine`, `keinen`, `nicht`], ans: 2, rat: `"trinken" governs Accusative; masculine "der Wein" negates as "keinen Wein".` },
+          { q: `Complete: "Ich ___ heute Abend eine Suppe essen." (polite wish)`, opts: [`mag`, `möchte`, `möchtet`, `muss`], ans: 1, rat: `"ich möchte" expresses a polite desire/order.` },
+          { q: `Which sentence correctly uses Nullartikel (zero article)?`, opts: [`Ich kaufe einen Äpfel.`, `Ich kaufe Äpfel.`, `Ich kaufe ein Brot und einen Käse.`, `Ich brauche eine Eier.`], ans: 1, rat: `Indefinite plural nouns ("Äpfel") take no article in German.` },
+          { q: `Conjugate "essen" for "du":`, opts: [`du esst`, `du issest`, `du isst`, `du essst`], ans: 2, rat: `"essen" changes e→i and drops the extra s: "du isst".` },
+          { q: `Complete: "Gibt es hier ___ Bäckerei (die)?"`, opts: [`einen`, `ein`, `eine`, `der`], ans: 2, rat: `"es gibt" takes Accusative, and feminine "eine" stays "eine" in Accusative.` },
+          { q: `What is the demonstrative pronoun in: "Wie ist der Kuchen? — ___ ist super!"`, opts: [`Es`, `Der`, `Den`, `Die`], ans: 1, rat: `"der Kuchen" is masculine Nominative subject of "ist", so the demonstrative pronoun is "Der".` }
+        ]
+      },
+      {
+        id: 5,
+        code: `L05`,
+        title: `Alltag, Zeit & Mein Tag`,
+        themes: `Daily routine, clock times, separable verbs (trennbare Verben), um/am/von…bis, inversion, schlafen/lesen`,
+        accent: `accent-blue`,
+        grammarTables: [
+          {
+            title: `Separable Verbs (Trennbare Verben) & Satzklammer`,
+            note: `Stressed prefixes (an-, auf-, ein-, fern-, mit-, aus-) split off in main clauses and move to the VERY END of the sentence.`,
+            headers: [`Infinitive`, `Aussage (V2 + End)`, `W-Frage`, `Ja/Nein-Frage`],
+            rows: [
+              [`anrufen`, `Ich rufe dich morgen an.`, `Wann rufst du mich an?`, `Rufst du mich heute an?`],
+              [`einkaufen`, `Vielleicht kaufe ich noch etwas ein.`, `Wo kaufst du ein?`, `Kaufst du Brot ein?`],
+              [`aufstehen`, `Er steht um 7 Uhr auf.`, `Wann stehst du auf?`, `Stehst du früh auf?`],
+              [`fernsehen`, `Wir sehen abends fern.`, `Was siehst du fern?`, `Siehst du oft fern?`]
+            ]
+          },
+          {
+            title: `Temporal Prepositions & Stem-Vowel Verbs (schlafen, lesen)`,
+            note: `Note exception: "am Montag", "am Abend", BUT "in der Nacht"!`,
+            headers: [`Preposition / Verb`, `Usage`, `Example`],
+            rows: [
+              [`um + clock time`, `Exact hours/minutes`, `um drei Uhr / um halb acht`],
+              [`am + day / time of day`, `Days & parts of day`, `am Dienstag / am Morgen (Exception: in der Nacht)`],
+              [`von ... bis / ab`, `Time spans & start points`, `von 9 Uhr bis 17 Uhr / ab 9 Uhr`],
+              [`schlafen (a→ä) / lesen (e→ie)`, `du/er/sie/es only`, `du schläfst, er schläft / du liest, er liest`]
+            ]
+          }
+        ],
+        ruleCallout: `Inversion (Satzbau): If a time expression starts the sentence ("Am Morgen", "Um 8 Uhr"), the subject MUST move behind the V2 verb: "Am Morgen stehe ich um 7 Uhr auf" (NEVER *"Am Morgen ich stehe...").`,
+        mindMap: {
+          center: `M05: Time & Daily Routine`,
+          branches: [
+            { id: `trenn`, label: `Satzklammer (Split)`, detail: `Prefix goes to final position: [Pos 1] + [Stem Verb] + [Time/Object] + [Prefix].` },
+            { id: `inv`, label: `Time-First Inversion`, detail: `Putting Time in Pos 1 pushes Subject to Pos 3: "Montags arbeite ich bis 18 Uhr."` },
+            { id: `temp`, label: `um / am / in der`, detail: `um (clock), am (days + Morgen/Abend), in der Nacht, montags (every Monday).` },
+            { id: `uml`, label: `a→ä & e→ie`, detail: `schlafen → du schläfst, er schläft; fahren → du fährst; lesen → du liest, er liest.` }
+          ]
+        },
+        caseStudy: {
+          title: `Practical Case 05: Scheduling a Medical/Business Appointment`,
+          context: `Paco calls a dental practice to arrange an appointment.`,
+          turns: [
+            { sp: `Praxis`, alt: false, de: `Zahnarztpraxis Dr. Weber, guten Morgen!`, en: `Dental practice Dr. Weber, good morning!`, tag: `Greeting` },
+            { sp: `Paco`, alt: true, de: `Guten Morgen! Ich möchte einen Termin ausmachen. Wann machen Sie auf?`, en: `Good morning! I'd like to make an appointment. When do you open?`, tag: `aufmachen splits in W-Frage` },
+            { sp: `Praxis`, alt: false, de: `Wir machen um 8 Uhr auf und arbeiten von Montag bis Freitag.`, en: `We open at 8 o'clock and work from Monday to Friday.`, tag: `um + clock / von...bis` },
+            { sp: `Paco`, alt: true, de: `Am Montag habe ich leider keine Zeit. Geht es am Dienstag um halb zehn?`, en: `On Monday I unfortunately have no time. Does Tuesday at 9:30 work?`, tag: `Inversion + halb zehn (9:30)` },
+            { sp: `Praxis`, alt: false, de: `Ja, um 9:30 Uhr passt es gut. Wir rufen Sie montags zur Erinnerung an.`, en: `Yes, 9:30 fits well. We call you Mondays as a reminder.`, tag: `anrufen split` }
+          ],
+          clinicalNote: `Diagnostic Check: "halb zehn" in German means HALFWAY TO ten = 9:30 (NOT 10:30!). Always subtract 30 minutes from the stated hour.`
+        },
+        flashcards: [
+          { de: `Ich rufe dich an.`, en: `I call you (on the phone).`, note: `anrufen → rufe ... an` },
+          { de: `um halb acht`, en: `at 7:30`, note: `halb + next hour (halfway to 8)` },
+          { de: `am Montag / in der Nacht`, en: `on Monday / at night`, note: `in der Nacht is the key exception to am` },
+          { de: `Am Abend sehe ich fern.`, en: `In the evening I watch TV.`, note: `Time in Pos 1 → Verb Pos 2 → Subject Pos 3` },
+          { de: `er schläft / du schläfst`, en: `he sleeps / you sleep`, note: `Stem vowel change a → ä` },
+          { de: `er liest / du liest`, en: `he reads / you read`, note: `Stem vowel change e → ie` },
+          { de: `von 9 bis 12 Uhr`, en: `from 9 to 12 o'clock`, note: `Time range preposition pair` },
+          { de: `montags / immer / selten`, en: `on Mondays / always / rarely`, note: `Adverbs of frequency (-s = recurring)` }
+        ],
+        quiz: [
+          { q: `Which sentence correctly splits the separable verb "einkaufen"?`, opts: [`Ich einkaufe heute Obst.`, `Ich kaufe heute einkaufen.`, `Ich kaufe heute Obst ein.`, `Heute ich kaufe Obst ein.`], ans: 2, rat: `In a main clause, the conjugated stem "kaufe" sits in Pos 2 and the prefix "ein" moves to the end.` },
+          { q: `What time is "es ist halb elf"?`, opts: [`11:30`, `10:30`, `11:15`, `10:15`], ans: 1, rat: `"halb + hour" means half an hour BEFORE that hour: halb elf = 10:30.` },
+          { q: `Complete with the right prepositions: "___ Samstag ___ 14 Uhr gehe ich schwimmen."`, opts: [`Um / am`, `Am / um`, `In / um`, `Am / in`], ans: 1, rat: `Days take "am" (am Samstag) and clock times take "um" (um 14 Uhr).` },
+          { q: `Which time phrase does NOT take "am"?`, opts: [`___ Morgen`, `___ Abend`, `___ Nacht`, `___ Freitag`], ans: 2, rat: `"die Nacht" is the exception and requires "in der Nacht".` },
+          { q: `Fix the word order starting with "Am Sonntag":`, opts: [`Am Sonntag wir schlafen lange.`, `Am Sonntag schlafen wir lange.`, `Am Sonntag lange wir schlafen.`, `Schlafen am Sonntag wir lange.`], ans: 1, rat: `Inversion rule: When Pos 1 is occupied by "Am Sonntag", Pos 2 MUST be the verb "schlafen", pushing "wir" to Pos 3.` },
+          { q: `Conjugate "lesen" for "er":`, opts: [`er lest`, `er list`, `er liest`, `er leset`], ans: 2, rat: `"lesen" has an e→ie vowel shift in du/er/sie/es: "er liest".` },
+          { q: `Conjugate "schlafen" for "du":`, opts: [`du schlafst`, `du schläfst`, `du schlaft`, `du schläft`], ans: 1, rat: `"schlafen" shifts a→ä in 2nd/3rd person singular: "du schläfst".` },
+          { q: `Which question is formed correctly with "aufstehen"?`, opts: [`Wann aufstehst du?`, `Stehst du um 6 Uhr auf?`, `Aufstehst du um 6 Uhr?`, `Wann du stehst auf?`], ans: 1, rat: `In Ja/Nein-Fragen, the stem verb goes to Pos 1 ("Stehst") and the separable prefix stays at the end ("auf").` },
+          { q: `What does "montags" (lowercase + -s) mean?`, opts: [`This Monday only`, `Last Monday`, `Every Monday (regularly)`, `Until Monday`], ans: 2, rat: `Adding -s to a lowercase weekday or part of day ("montags", "abends") denotes recurring habit.` },
+          { q: `Complete: "Der Deutschkurs dauert ___ 9 ___ 12 Uhr."`, opts: [`ab / an`, `von / bis`, `um / bis`, `am / um`], ans: 1, rat: `"von ... bis" indicates a closed start-to-end duration.` }
+        ]
+      },
+      {
+        id: 6,
+        code: `L06`,
+        title: `Meine Wohnung & Hausarbeit`,
+        themes: `Rooms, furniture, apartment hunting, sein/ihr/unser (Nom & Akk), Genitiv bei Eigennamen, Verb+Nomen Komposita`,
+        accent: `accent-red`,
+        grammarTables: [
+          {
+            title: `Possessive Articles sein (his/its) & ihr (her/their) in Nom & Akk`,
+            note: `Root choice (sein vs. ihr) depends on the OWNER; ending (- / -e / -en) depends on the OWNED NOUN's gender & case!`,
+            headers: [`Owned Noun`, `Nominativ (Da ist/sind...)`, `Akkusativ (Ich mag/finde...)`],
+            rows: [
+              [`Maskulin (der Garten)`, `sein / ihr Garten`, `seinen / ihren Garten`],
+              [`Neutrum (das Haus)`, `sein / ihr Haus`, `sein / ihr Haus`],
+              [`Feminin (die Küche)`, `seine / ihre Küche`, `seine / ihre Küche`],
+              [`Plural (die Kinder)`, `seine / ihre Kinder`, `seine / ihre Kinder`]
+            ]
+          },
+          {
+            title: `Genitiv bei Eigennamen & Verb+Nomen Komposita`,
+            note: `Proper names add -s (or apostrophe if ending in -s/-z/-x) before the noun without an article.`,
+            headers: [`Topic`, `Example`, `Equivalent / Formation`],
+            rows: [
+              [`Genitiv Eigennamen`, `Ottos Nachbarin`, `= die Nachbarin von Otto`],
+              [`Genitiv Eigennamen`, `Vanillas Garten`, `= der Garten von Vanilla`],
+              [`Verb + Nomen Kompositum`, `das Schlafzimmer`, `schlafen + das Zimmer (gender = last noun)`],
+              [`Verb + Nomen Kompositum`, `die Waschmaschine`, `waschen + die Maschine`]
+            ]
+          }
+        ],
+        ruleCallout: `Dual-Logic Possessives: Ask TWO questions—(1) Who owns it? (male/neuter → sein; female/plural → ihr; we → unser). (2) What is the gender & case of the owned item? (masc Akk = +en → seinen/ihren/unseren).`,
+        mindMap: {
+          center: `M06: Living Space`,
+          branches: [
+            { id: `seinihr`, label: `sein vs. ihr`, detail: `Otto's garden = sein Garten (Nom), Ich mag seinen Garten (Akk). Anna's kitchen = ihre Küche.` },
+            { id: `gen`, label: `Name + -s (Genitiv)`, detail: `Ottos Haus = das Haus von Otto. No article before the proper name!` },
+            { id: `unser`, label: `unser / unsere`, detail: `Our apartment = unsere Wohnung (f). Our balcony = unser Balkon (m Nom) / unseren Balkon (m Akk).` },
+            { id: `opp`, label: `Apartment Adjectives`, detail: `hell ↔ dunkel, groß ↔ klein, ruhig ↔ laut, teuer ↔ billig, alt ↔ neu.` }
+          ]
+        },
+        caseStudy: {
+          title: `Practical Case 06: Apartment Viewing (Wohnungsbesichtigung)`,
+          context: `Maria inspects Otto's apartment with her partner.`,
+          turns: [
+            { sp: `Makler`, alt: false, de: `Willkommen in Ottos Wohnung! Hier ist sein Wohnzimmer. Es ist sehr hell.`, en: `Welcome to Otto's apartment! Here is his living room. It is very bright.`, tag: `Genitiv -s + sein (n Nom)` },
+            { sp: `Maria`, alt: true, de: `Ich mag seinen Balkon! Aber die Küche ist ziemlich klein.`, en: `I like his balcony! But the kitchen is quite small.`, tag: `mögen + seinen (m Akk)` },
+            { sp: `Makler`, alt: false, de: `Das stimmt, aber seine neue Waschmaschine bleibt hier.`, en: `That's true, but his new washing machine stays here.`, tag: `Verb+Nomen Kompositum` },
+            { sp: `Maria`, alt: true, de: `Wie hoch ist die Miete? Unser Budget ist leider nicht sehr groß.`, en: `How high is the rent? Unfortunately our budget is not very big.`, tag: `unser (n Nom)` },
+            { sp: `Makler`, alt: false, de: `Die Miete kostet 750 Euro warm. Finden Sie den Preis fair?`, en: `The rent costs 750 euros utilities-included. Do you find the price fair?`, tag: `finden + den Preis (m Akk)` }
+          ],
+          clinicalNote: `Diagnostic Check: "finden" triggers the Accusative case ("Ich finde seinen Garten schön"), just like "mögen" and "haben".`
+        },
+        flashcards: [
+          { de: `Ottos Nachbarin`, en: `Otto's neighbor (female)`, note: `Proper name + -s (= die Nachbarin von Otto)` },
+          { de: `Ich mag seinen Garten.`, en: `I like his garden.`, note: `Male owner (sein) + masc Akk (-en)` },
+          { de: `Ich mag ihren Garten.`, en: `I like her garden.`, note: `Female owner (ihr) + masc Akk (-en)` },
+          { de: `Da ist seine Küche.`, en: `There is his kitchen.`, note: `Male owner (sein) + fem Nom (-e)` },
+          { de: `das Schlafzimmer`, en: `the bedroom`, note: `schlafen + das Zimmer` },
+          { de: `die Waschmaschine`, en: `the washing machine`, note: `waschen + die Maschine` },
+          { de: `hell ↔ dunkel`, en: `bright ↔ dark`, note: `Predicate adjectives (no ending after ist)` },
+          { de: `ruhig ↔ laut`, en: `quiet ↔ loud`, note: `Describing apartment location` }
+        ],
+        quiz: [
+          { q: `Anna has a brother (der Bruder). Complete: "Das ist ___ Bruder."`, opts: [`sein`, `seine`, `ihr`, `ihre`], ans: 2, rat: `Owner is female (Anna → ihr-); owned noun "der Bruder" is masc Nom (no ending): "ihr Bruder".` },
+          { q: `Otto has a garden (der Garten). Complete: "Ich finde ___ Garten wunderschön!"`, opts: [`sein`, `seine`, `seinen`, `ihren`], ans: 2, rat: `Owner is male (Otto → sein-); "finden" takes Accusative, and masc Akk adds -en: "seinen Garten".` },
+          { q: `Rewrite using Genitive of proper names: "der Balkon von Maria"`, opts: [`Maria's Balkon`, `Marias Balkon`, `die Marias Balkon`, `Balkon Marias`], ans: 1, rat: `German adds -s directly to the name without an apostrophe: "Marias Balkon".` },
+          { q: `Complete: "Wir lieben ___ neue Wohnung (die)!"`, opts: [`unser`, `unsere`, `unseren`, `unserem`], ans: 1, rat: `"Wohnung" is feminine (Accusative stays -e): "unsere Wohnung".` },
+          { q: `What is the gender of "das Arbeitszimmer"?`, opts: [`der`, `das`, `die`, `den`], ans: 1, rat: `Derived from arbeiten + das Zimmer; the final noun "das Zimmer" dictates neuter "das".` },
+          { q: `Otto has two children (Pl.). Complete: "Er liebt ___ Kinder."`, opts: [`sein`, `seine`, `seinen`, `ihre`], ans: 1, rat: `Male owner (sein-) + Plural Accusative (-e): "seine Kinder".` },
+          { q: `Anna has a house (das Haus). Complete: "Wir besuchen heute ___ Haus."`, opts: [`ihr`, `ihre`, `ihren`, `sein`], ans: 0, rat: `Female owner (ihr-) + neuter Accusative (no ending): "ihr Haus".` },
+          { q: `Which adjective pair is a true opposite?`, opts: [`hell ↔ ruhig`, `groß ↔ teuer`, `ruhig ↔ laut`, `klein ↔ billig`], ans: 2, rat: `ruhig (quiet) and laut (loud) are antonyms.` },
+          { q: `Complete: "Die Wohnung hat drei ___." (das Zimmer)`, opts: [`Zimmers`, `Zimmern`, `Zimmer`, `Zimmere`], ans: 2, rat: `Neuter nouns ending in -er have zero plural ending: "drei Zimmer".` },
+          { q: `Choose the right pronoun: "Wie findest du das Bad? — ___ ist modern."`, opts: [`Er`, `Sie`, `Es`, `Ihn`], ans: 2, rat: `"das Bad" is neuter singular, replaced by "Es".` }
+        ]
+      },
+      {
+        id: 7,
+        code: `L07`,
+        title: `In der Stadt: Dativ & Imperativ`,
+        themes: `Public transport, city places, static local prepositions + Dativ, bei/zu/nach/mit/aus/von, Imperativ du/ihr/Sie`,
+        accent: `accent-yellow`,
+        grammarTables: [
+          {
+            title: `Dativ Case & Static Location (Wo? + Wechselpräpositionen)`,
+            note: `For static "Wo?" location (in, an, auf, neben, vor, hinter, über, unter, zwischen) AND fixed dative prepositions (mit, bei, zu, nach, aus, von), articles shift to Dativ!`,
+            headers: [`Gender`, `Nominativ`, `Dativ Definite`, `Dativ Indefinite`, `Example (Wo?)`],
+            rows: [
+              [`Maskulin ●`, `der / ein Dom`, `dem Dom`, `einem Dom`, `neben dem Dom / im (in dem) Dom`],
+              [`Neutrum ●`, `das / ein Café`, `dem Café`, `einem Café`, `vor dem Café / am (an dem) Café`],
+              [`Feminin ●`, `die / eine Post`, `der Post`, `einer Post`, `hinter der Post / bei der Post`],
+              [`Plural ●`, `die Banken/Häuser`, `den Banken/Häusern`, `— Banken/Häusern`, `zwischen den Häusern (adds -n!)`]
+            ]
+          },
+          {
+            title: `Imperativ: Sie, du, and ihr Forms`,
+            note: `Drop pronoun for du/ihr! Verbs with a→ä (schlafen) drop the Umlaut in du-imperative, while e→i (vergessen) keeps it!`,
+            headers: [`Infinitive`, `Sie (Formal)`, `du (Informal Sg.)`, `ihr (Informal Pl.)`],
+            rows: [
+              [`gehen / decken`, `Gehen Sie!`, `Geh ...! / Deck ...!`, `Geht ...! / Deckt ...!`],
+              [`schlafen (a→ä drops!)`, `Schlafen Sie!`, `Schlaf ...! (no ä)`, `Schlaft ...!`],
+              [`vergessen (e→i stays!)`, `Vergessen Sie nicht!`, `Vergiss ...!`, `Vergesst ...!`],
+              [`ausräumen (separable)`, `Räumen Sie aus!`, `Räum ... aus!`, `Räumt ... aus!`],
+              [`sein / haben (irregular)`, `Seien Sie! / Haben Sie!`, `Sei ...! / Hab ...!`, `Seid ...! / Habt ...!`]
+            ]
+          }
+        ],
+        ruleCallout: `Essential Contractions & Transport Prepositions: in dem = im, an dem = am, zu dem = zum, zu der = zur, bei dem = beim, von dem = vom. Always use "mit + Dativ" for transport ("mit dem Bus", "mit der U-Bahn") and "nach" for cities/countries without articles ("nach Berlin"), vs. "zu + Dativ" for places/people ("zum Arzt", "zur Post").`,
+        mindMap: {
+          center: `M07: City & Dative`,
+          branches: [
+            { id: `dat`, label: `Dativ Matrix`, detail: `m/n: dem (einem) | f: der (einer) | Pl: den + -n on noun! Contractions: im, am, zum, zur, beim.` },
+            { id: `loc`, label: `Wo? Static Prep`, detail: `an, auf, hinter, in, neben, über, unter, vor, zwischen + Dativ answer "Wo?" (static location).` },
+            { id: `dprep`, label: `aus/bei/mit/nach/von/zu`, detail: `Always take Dativ! "Ich fahre mit der Bahn zur Arbeit / nach Hamburg."` },
+            { id: `imp`, label: `Imperativ du/ihr/Sie`, detail: `du: stem (drop -st & Umlaut; keep e→i!). ihr: stem+t. Sie: Infinitive+Sie. sein: Sei/Seid/Seien Sie!` }
+          ]
+        },
+        caseStudy: {
+          title: `Practical Case 07: Navigating Public Transit to the Post Office`,
+          context: `A newcomer asks for directions from the Central Station to the Post Office.`,
+          turns: [
+            { sp: `Tourist`, alt: false, de: `Entschuldigung, wie komme ich zur Post?`, en: `Excuse me, how do I get to the post office?`, tag: `zu + der → zur (f Dativ)` },
+            { sp: `Einheimische`, alt: true, de: `Fahren Sie mit der Straßenbahn Linie 4 bis zum Rathaus!`, en: `Take tram line 4 to the city hall!`, tag: `mit + der (f Dat) / zu + dem → zum` },
+            { sp: `Tourist`, alt: false, de: `Und wo genau ist die Post?`, en: `And where exactly is the post office?`, tag: `Wo? → Static Dativ` },
+            { sp: `Einheimische`, alt: true, de: `Sie ist direkt neben dem Café und gegenüber von der Bank.`, en: `It is right next to the café and across from the bank.`, tag: `neben dem (n Dat) / von der (f Dat)` },
+            { sp: `Tourist`, alt: false, de: `Vielen Dank! Und wie komme ich später zum Flughafen?`, en: `Many thanks! And how do I get to the airport later?`, tag: `zu + dem Flughafen` },
+            { sp: `Einheimische`, alt: true, de: `Nehmen Sie die S-Bahn! Steigen Sie am Hauptbahnhof um!`, en: `Take the S-Bahn! Transfer at the central station!`, tag: `am (an dem) + Separable Imperative` }
+          ],
+          clinicalNote: `Diagnostic Check: Never say *"Ich fahre in dem Bus" for transit mode—idiomatic German uses "Ich fahre mit dem Bus" (mit + Dativ).`
+        },
+        flashcards: [
+          { de: `neben dem Dom`, en: `next to the cathedral`, note: `der Dom → dem Dom (Masc Dativ)` },
+          { de: `hinter der Post`, en: `behind the post office`, note: `die Post → der Post (Fem Dativ)` },
+          { de: `zwischen den Häusern`, en: `between the houses`, note: `Plural Dativ: den + noun adds -n` },
+          { de: `mit dem Bus / mit der U-Bahn`, en: `by bus / by subway`, note: `mit ALWAYS takes Dativ` },
+          { de: `zum Bahnhof / zur Bank`, en: `to the station / to the bank`, note: `zu + dem = zum; zu + der = zur` },
+          { de: `Schlaf gut! / Vergiss nicht!`, en: `Sleep well! / Don't forget!`, note: `du-Imperative drops a→ä, keeps e→i` },
+          { de: `Sei pünktlich! / Seid leise!`, en: `Be punctual (sg)! / Be quiet (pl)!`, note: `Irregular imperative of sein` },
+          { de: `im Café / am Bahnhof`, en: `in the café / at the station`, note: `in dem = im; an dem = am` }
+        ],
+        quiz: [
+          { q: `Complete: "Das Hotel liegt neben ___ Bahnhof (der)."`, opts: [`den`, `der`, `dem`, `des`], ans: 2, rat: `"neben" answering "Wo?" triggers Dativ; masculine "der" becomes "dem".` },
+          { q: `Complete: "Die Apotheke ist vor ___ Post (die)."`, opts: [`die`, `dem`, `der`, `den`], ans: 2, rat: `In Dativ, feminine "die" shifts to "der" ("vor der Post").` },
+          { q: `Select the correct plural Dativ: "Das Café ist zwischen ___ (die Bäume)."`, opts: [`die Bäume`, `den Bäume`, `den Bäumen`, `dem Bäumen`], ans: 2, rat: `Plural Dativ uses "den" AND adds "-n" to the noun if it doesn't already end in -n or -s: "den Bäumen".` },
+          { q: `Which contraction stands for "zu der"?`, opts: [`zum`, `zur`, `beim`, `im`], ans: 1, rat: `zu + der contracts to "zur" (e.g., "zur Schule", "zur Post").` },
+          { q: `Choose the correct transport phrase: "Ich fahre ___ Taxi (das) nach Hause."`, opts: [`mit den`, `mit das`, `mit dem`, `mit der`], ans: 2, rat: `"mit" always governs Dativ; neuter "das" becomes "dem".` },
+          { q: `Form the informal du-Imperativ of "fahren" (a→ä):`, opts: [`Fährst langsam!`, `Fähr langsam!`, `Fahr langsam!`, `Fahrt langsam!`], ans: 2, rat: `du-Imperative drops the Umlaut (a→ä) as well as -st: "Fahr langsam!"` },
+          { q: `Form the informal du-Imperativ of "vergessen" (e→i):`, opts: [`Vergess deinen Pass nicht!`, `Vergisst nicht!`, `Vergiss deinen Pass nicht!`, `Vergesst nicht!`], ans: 2, rat: `Unlike Umlaut verbs, e→i stem-vowel changes REMAIN in the du-imperative: "Vergiss...!"` },
+          { q: `Form the informal ihr-Imperativ of "sein":`, opts: [`Seien bitte leise!`, `Sei bitte leise!`, `Seid bitte leise!`, `Sind bitte leise!`], ans: 2, rat: `The 2nd-person plural (ihr) imperative of "sein" is "Seid...!"` },
+          { q: `Complete: "Wir wohnen ___ einer ruhigen Straße."`, opts: [`auf`, `in`, `an`, `nach`], ans: 1, rat: `Static location inside a street/city takes "in + Dativ": "in einer ruhigen Straße".` },
+          { q: `Which preposition pairs with city/country names without articles ("I am flying to Vienna")?`, opts: [`zu Wien`, `in Wien`, `nach Wien`, `bei Wien`], ans: 2, rat: `Movement toward cities or articleless countries uses "nach" ("nach Wien", "nach Deutschland").` }
+        ]
+      },
+      {
+        id: 8,
+        code: `L08`,
+        title: `Arbeit, Beruf & Modalverben`,
+        themes: `Jobs, skills, workplace communication, können/müssen/möchten, Modal Satzklammer, mit vs. ohne`,
+        accent: `accent-black`,
+        grammarTables: [
+          {
+            title: `Modal Verbs: können (ability) & müssen (necessity) + Satzklammer`,
+            note: `Modal verbs have IDENTICAL 1st & 3rd person singular forms (no -t ending!) and push the main verb in INFINITIVE form to the end of the sentence.`,
+            headers: [`Pronoun`, `können`, `müssen`, `Satzklammer Example`],
+            rows: [
+              [`ich`, `kann`, `muss`, `Ich kann wirklich super Gitarre spielen.`],
+              [`du`, `kannst`, `musst`, `Kannst du das noch einmal sagen?`],
+              [`er/sie/es`, `kann`, `muss`, `Er muss im Büro lange arbeiten.`],
+              [`wir / sie / Sie`, `können`, `müssen`, `Wir müssen um 8 Uhr anfangen.`],
+              [`ihr`, `könnt`, `müsst`, `Könnt ihr morgen helfen?`]
+            ]
+          },
+          {
+            title: `Prepositions: mit (+ Dativ) vs. ohne (+ Akkusativ) & anfangen`,
+            note: `"mit" and "ohne" govern opposite cases! "anfangen" is separable (Pos 2 + end) UNLESS combined with a modal verb.`,
+            headers: [`Structure`, `Case Governed`, `Example`],
+            rows: [
+              [`mit + Dativ`, `Dativ`, `Ich fahre mit meinem Handy / mit dem Laptop.`],
+              [`ohne + Akkusativ`, `Akkusativ`, `Ich gehe ohne meinen Laptop / ohne das Handy.`],
+              [`anfangen (alone)`, `Separable V2`, `Die Arbeit fängt um 9 Uhr an.`],
+              [`anfangen + modal`, `Infinitive at end`, `Wir müssen um 9 Uhr anfangen. (Stays together!)`]
+            ]
+          }
+        ],
+        ruleCallout: `Crucial Modal Rule: When a separable verb like "anfangen" or "einkaufen" is paired with a modal verb ("müssen", "können"), it does NOT split—it sits together as a full infinitive at the very end: "Ich muss heute einkaufen."`,
+        mindMap: {
+          center: `M08: Work & Modals`,
+          branches: [
+            { id: `mod`, label: `können & müssen`, detail: `Singular stem changes (kann, muss); ich and er/sie/es are identical! Plural keeps Umlaut.` },
+            { id: `klam`, label: `Modal Satzklammer`, detail: `[Pos 1] + [Modal Verb Pos 2] + [Middle Field] + [Infinitive at End].` },
+            { id: `mitoh`, label: `mit (Dat) vs ohne (Akk)`, detail: `mit meinem Bruder (m Dat) vs. ohne meinen Bruder (m Akk).` },
+            { id: `anf`, label: `anfangen`, detail: `Standalone: "Der Kurs fängt an." With modal: "Der Kurs muss anfangen."` }
+          ]
+        },
+        caseStudy: {
+          title: `Practical Case 08: Job Interview at an Architecture Firm`,
+          context: `Sarah discusses her skills and schedule with a hiring manager.`,
+          turns: [
+            { sp: `Chef`, alt: false, de: `Frau Berger, welche Sprachen können Sie sprechen?`, en: `Ms. Berger, which languages can you speak?`, tag: `können + Infinitive at end` },
+            { sp: `Sarah`, alt: true, de: `Ich kann fließend Deutsch und Englisch sprechen, und ich lerne Spanisch.`, en: `I can speak German and English fluently, and I am learning Spanish.`, tag: `Modal Satzklammer` },
+            { sp: `Chef`, alt: false, de: `Sehr gut. Bei uns muss man um 8:30 Uhr anfangen. Passt das?`, en: `Very good. With us, one has to start at 8:30. Does that work?`, tag: `müssen + unsplit anfangen` },
+            { sp: `Sarah`, alt: true, de: `Ja, kein Problem. Aber kann ich ohne meinen eigenen Laptop arbeiten?`, en: `Yes, no problem. But can I work without my own laptop?`, tag: `ohne + Akkusativ (meinen)` },
+            { sp: `Chef`, alt: false, de: `Natürlich! Sie arbeiten hier mit unserem Firmencomputer.`, en: `Of course! You work here with our company computer.`, tag: `mit + Dativ (unserem)` }
+          ],
+          clinicalNote: `Diagnostic Check: "man" (one/people in general) is ALWAYS 3rd-person singular: "Man muss hier leise sein" (NOT *müssen).`
+        },
+        flashcards: [
+          { de: `Ich kann / Er kann`, en: `I can / He can`, note: `1st & 3rd person singular match (no -t)` },
+          { de: `Wir müssen früh anfangen.`, en: `We have to start early.`, note: `Separable verb stays whole after modal` },
+          { de: `ohne meinen Schlüssel`, en: `without my key`, note: `ohne ALWAYS takes Akkusativ` },
+          { de: `mit meinem Handy`, en: `with my mobile phone`, note: `mit ALWAYS takes Dativ` },
+          { de: `Kannst du Gitarre spielen?`, en: `Can you play guitar?`, note: `Modal in Pos 1, Infinitive at end` },
+          { de: `Man muss viel lernen.`, en: `One has to study a lot.`, note: `Impersonal "man" = 3rd sg. verb` },
+          { de: `Der Termin fängt um 10 Uhr an.`, en: `The appointment starts at 10.`, note: `a→ä vowel change + split prefix` },
+          { de: `Ich möchte im Büro arbeiten.`, en: `I would like to work in the office.`, note: `möchten + infinitive bracket` }
+        ],
+        quiz: [
+          { q: `Complete the sentence bracket: "Du ___ heute Abend lange ___."`, opts: [`muss / arbeitest`, `musst / arbeiten`, `musst / arbeitst`, `müssen / arbeiten`], ans: 1, rat: `"du" takes "musst" in Pos 2, pushing the unchanged infinitive "arbeiten" to the end.` },
+          { q: `Which form of "können" is correct for "er"?`, opts: [`er könnt`, `er kannt`, `er kann`, `er können`], ans: 2, rat: `All modal verbs drop the -t ending in 3rd-person singular: "er kann".` },
+          { q: `Complete: "Ich gehe nie ___ (my umbrella = der Regenschirm) aus dem Haus."`, opts: [`ohne meinem Regenschirm`, `ohne mein Regenschirm`, `ohne meinen Regenschirm`, `ohne der Regenschirm`], ans: 2, rat: `"ohne" always requires Accusative; masculine "mein" becomes "meinen".` },
+          { q: `Complete: "Frau Weber fährt ___ (her car = das Auto) zur Arbeit."`, opts: [`mit ihr Auto`, `mit ihren Auto`, `mit ihrem Auto`, `mit ihres Auto`], ans: 2, rat: `"mit" governs Dativ; neuter "ihr" takes -em → "mit ihrem Auto".` },
+          { q: `Combine modal + separable verb: "Ich / müssen / um 7 Uhr / aufstehen"`, opts: [`Ich muss um 7 Uhr stehe auf.`, `Ich muss um 7 Uhr aufstehen.`, `Ich aufstehen muss um 7 Uhr.`, `Ich muss aufstehen um 7 Uhr.`], ans: 1, rat: `With a modal verb, separable verbs do NOT split and sit at the very end.` },
+          { q: `Conjugate "müssen" for "ihr":`, opts: [`ihr muss`, `ihr musst`, `ihr müsst`, `ihr müssen`], ans: 2, rat: `Plural forms of müssen keep the Umlaut: wir müssen, ihr müsst.` },
+          { q: `What does "anfangen" do without a modal? "Der Film ___ um 20 Uhr ___."`, opts: [`anfängt / —`, `fangt / an`, `fängt / an`, `fängt / auf`], ans: 2, rat: `"anfangen" has an a→ä stem change ("fängt") and splits "an" to the end.` },
+          { q: `Select the grammatically accurate sentence:`, opts: [`Man müssen im Büro arbeiten.`, `Man muss im Büro arbeiten.`, `Man muss im Büro arbeitet.`, `Man musst im Büro arbeiten.`], ans: 1, rat: `"man" (one) always takes 3rd-person singular ("muss") + infinitive at the end.` },
+          { q: `Translate: "Can you (formal) repeat that?"`, opts: [`Könnt Sie das wiederholen?`, `Kann Sie das wiederholen?`, `Können Sie das wiederholen?`, `Können Sie wiederholen das?`], ans: 2, rat: `Formal "Sie" uses "Können" in Pos 1 and infinitive "wiederholen" at the end.` },
+          { q: `Which preposition triggers Dativ?`, opts: [`ohne`, `für`, `mit`, `bis`], ans: 2, rat: `"mit" governs Dativ; "ohne" and "für" govern Accusative.` }
+        ]
+      },
+      {
+        id: 9,
+        code: `L09`,
+        title: `Fit & Gesund: Beim Arzt`,
+        themes: `Body parts, health, medical visits, sollen/dürfen, indirect imperative, euer/eure, vor/nach/in + Dativ, für + Akk`,
+        accent: `accent-blue`,
+        grammarTables: [
+          {
+            title: `Modal Verbs sollen (advice/instruction) & dürfen (permission)`,
+            note: `"nicht dürfen" means "must NOT / not allowed to" (prohibition)!`,
+            headers: [`Pronoun`, `sollen`, `dürfen`, `Direct vs. Indirect Imperative`],
+            rows: [
+              [`ich`, `soll`, `darf`, `Direkt: „Geben Sie ihm diesen Tee!“`],
+              [`du`, `sollst`, `darfst`, `Indirekt: Schwester Angelika sagt, ich soll dir diesen Tee geben.`],
+              [`er/sie/es`, `soll`, `darf`, `Man darf im Bus nicht essen.`],
+              [`wir / sie / Sie`, `sollen`, `dürfen`, `Du sollst diesen Tee trinken.`],
+              [`ihr`, `sollt`, `dürft`, `Ihr dürft hier nicht rauchen.`]
+            ]
+          },
+          {
+            title: `Temporal Prepositions: vor / nach / in (+ Dativ) vs. für (+ Akkusativ)`,
+            note: `Notice "euer": when adding -e (eure), the internal "e" drops (euer Vater, eure Mutter)!`,
+            headers: [`Question`, `Preposition + Case`, `Example`],
+            rows: [
+              [`Wann? (Before/After/In)`, `vor / nach / in + Dativ`, `vor einem Monat / nach einer Woche / in zwei Wochen`],
+              [`(Für) Wie lange?`, `für + Akkusativ`, `für einen Tag / für ein Jahr / für eine Woche`],
+              [`Possessive (ihr = you pl.)`, `euer / eure`, `euer Arzt (m/n) / eure Ärztin (f) / eure Medikamente (Pl)`]
+            ]
+          }
+        ],
+        ruleCallout: `Crucial Prohibition Trap: English "must not" translates to "nicht dürfen" (forbidden), NOT "nicht müssen" ("nicht müssen" = don't have to / optional!). "Du darfst hier nicht parken" = prohibited.`,
+        mindMap: {
+          center: `M09: Health & Advice`,
+          branches: [
+            { id: `soll`, label: `sollen (Indirect Imp)`, detail: `Relays doctor's orders: "Der Arzt sagt, ich soll viel Wasser trinken."` },
+            { id: `durf`, label: `dürfen (Permission)`, detail: `ich/er darf, du darfst, wir dürfen. "nicht dürfen" = prohibition!` },
+            { id: `vor`, label: `vor/nach/in + Dativ`, detail: `Answers "Wann?": vor einem Jahr (1 year ago), in einer Stunde (in 1 hour).` },
+            { id: `fur`, label: `für + Akkusativ`, detail: `Answers "Wie lange?": Ich bin für einen Tag krankgeschrieben.` }
+          ]
+        },
+        caseStudy: {
+          title: `Clinical Case Study 09: Urgent Care Consultation (Beim Arzt)`,
+          context: `Patient Jan presents with fever and a sore throat at Dr. Brandt's clinic.`,
+          turns: [
+            { sp: `Dr. Brandt`, alt: false, de: `Guten Tag, Herr Hoffmann. Was tut Ihnen weh?`, en: `Good day, Mr. Hoffmann. What hurts you?`, tag: `weh tun + Dativ (Ihnen)` },
+            { sp: `Jan`, alt: true, de: `Mein Hals tut weh und ich habe seit zwei Tagen Fieber. Vor einer Woche war ich noch fit.`, en: `My throat hurts and I've had a fever for two days. A week ago I was still fit.`, tag: `vor + einer Woche (f Dativ)` },
+            { sp: `Dr. Brandt`, alt: false, de: `Ich verstehe. Sie haben eine Angina. Nehmen Sie diese Tabletten dreimal täglich!`, en: `I understand. You have tonsillitis. Take these tablets three times daily!`, tag: `Imperativ mit Sie` },
+            { sp: `Jan`, alt: true, de: `Darf ich morgen wieder arbeiten gehen?`, en: `Am I allowed to go back to work tomorrow?`, tag: `dürfen (permission)` },
+            { sp: `Dr. Brandt`, alt: false, de: `Nein, Sie dürfen drei Tage nicht arbeiten. Sie müssen im Bett bleiben und für eine Woche keinen Sport machen.`, en: `No, you are not allowed to work for 3 days. You must stay in bed and do no sports for a week.`, tag: `nicht dürfen + für eine Woche (Akk)` },
+            { sp: `Jan (to wife)`, alt: true, de: `Die Ärztin sagt, ich soll viel Tee trinken und im Bett bleiben.`, en: `The doctor says I should drink lots of tea and stay in bed.`, tag: `sollen (indirect imperative)` }
+          ],
+          clinicalNote: `Clinical Syntax: Body parts take possessives ("Mein Kopf tut weh") or plural ("Meine Augen tun weh" — plural verb "tun"!).`
+        },
+        flashcards: [
+          { de: `Mein Kopf tut weh.`, en: `My head hurts.`, note: `Singular body part → tut weh` },
+          { de: `Meine Ohren tun weh.`, en: `My ears hurt.`, note: `Plural body part → tun weh` },
+          { de: `Sie dürfen nicht rauchen.`, en: `You must not / are not allowed to smoke.`, note: `nicht dürfen = prohibition` },
+          { de: `Ich soll viel Wasser trinken.`, en: `I am supposed to drink lots of water.`, note: `sollen relays medical/third-party advice` },
+          { de: `vor einem Monat`, en: `one month ago`, note: `vor + Dativ (der Monat → einem)` },
+          { de: `in zwei Wochen`, en: `in two weeks (from now)`, note: `in + Plural Dativ` },
+          { de: `für einen Tag`, en: `for one day (duration)`, note: `für + Akkusativ (der Tag → einen)` },
+          { de: `euer Arzt / eure Tabletten`, en: `your (pl.) doctor / your tablets`, note: `euer drops middle -e- when inflected` }
+        ],
+        quiz: [
+          { q: `Relay the doctor's command ("Trinken Sie viel Tee!"): "Der Arzt sagt, ich ___ viel Tee trinken."`, opts: [`darf`, `will`, `soll`, `kann`], ans: 2, rat: `"sollen" is the standard modal verb used to report an indirect imperative or recommendation.` },
+          { q: `How do you express "You are NOT allowed to eat in the bus"?`, opts: [`Man muss im Bus nicht essen.`, `Man soll im Bus nicht essen.`, `Man darf im Bus nicht essen.`, `Man kann im Bus nicht essen.`], ans: 2, rat: `Prohibition ("not allowed / must not") is always expressed with "nicht dürfen".` },
+          { q: `Complete: "Der Termin ist ___ (1 hour = die Stunde)." (in an hour)`, opts: [`in eine Stunde`, `in einen Stunde`, `in einer Stunde`, `für einer Stunde`], ans: 2, rat: `Temporal "in" answering "Wann?" governs Dativ; feminine "eine" becomes "einer".` },
+          { q: `Complete: "Er bleibt ___ (1 month = der Monat) in München."`, opts: [`für einem Monat`, `für einen Monat`, `vor einen Monat`, `in einen Monat`], ans: 1, rat: `"für" answering "Wie lange?" always takes Accusative; masculine "der Monat" becomes "einen Monat".` },
+          { q: `Complete: "___ (1 year = das Jahr) hatte ich einen Unfall." (ago)`, opts: [`Vor ein Jahr`, `Vor einem Jahr`, `Für einem Jahr`, `Nach ein Jahr`], ans: 1, rat: `"vor" (ago) governs Dativ; neuter "das Jahr" becomes "einem Jahr".` },
+          { q: `Conjugate "dürfen" for "ich":`, opts: [`ich dürfe`, `ich darfe`, `ich darf`, `ich dürfen`], ans: 2, rat: `Modal singular stem for dürfen shifts ü→a with no ending: "ich darf, du darfst, er darf".` },
+          { q: `Choose the right possessive for "ihr" (you plural): "Wie geht es ___ Mutter?"`, opts: [`euer`, `eure`, `euere`, `eurer`], ans: 1, rat: `When "euer" takes the feminine -e ending, the internal e before r drops: "eure Mutter".` },
+          { q: `Complete: "Meine Beine ___ sehr weh!"`, opts: [`tut`, `tun`, `tust`, `tue`], ans: 1, rat: `"Meine Beine" is plural, so the verb agrees in plural: "tun weh".` },
+          { q: `What does "Du musst heute nicht arbeiten" mean?`, opts: [`You are forbidden to work today.`, `You don't have to work today.`, `You should work today.`, `You want to work today.`], ans: 1, rat: `"nicht müssen" expresses lack of necessity ("don't have to"), whereas "nicht dürfen" expresses prohibition.` },
+          { q: `Complete: "___ dem Essen nehme ich eine Tablette." (after)`, opts: [`Vor`, `Nach`, `Für`, `Seit`], ans: 1, rat: `"nach + Dativ" means "after": "Nach dem Essen".` }
+        ]
+      },
+      {
+        id: 10,
+        code: `L10`,
+        title: `Gestern & Heute: Perfekt & Reisen`,
+        themes: `Past tense (Perfekt mit haben & sein), regular/irregular/-ieren/non-separable participles, Präteritum war/hatte, un- prefix`,
+        accent: `accent-red`,
+        grammarTables: [
+          {
+            title: `Perfekt: Auxiliary (haben vs. sein) + Partizip II`,
+            note: `Auxiliary sits in Position 2; Partizip II sits at the VERY END. Use "sein" for change of location (fahren, gehen, fliegen, ankommen) or state (aufstehen, werden, sein)!`,
+            headers: [`Verb Category`, `Auxiliary`, `Partizip II Pattern`, `Examples`],
+            rows: [
+              [`Regelmäßig (machen)`, `haben`, `ge- + stem + -t`, `gemacht, gesagt, gearbeitet`],
+              [`Unregelmäßig (schreiben)`, `haben`, `ge- + stem (change) + -en`, `geschrieben, gegessen, getrunken`],
+              [`Trennbar (aufräumen/anrufen)`, `haben`, `prefix + ge- + stem + -t/-en`, `aufgeräumt, eingekauft, angerufen`],
+              [`Verben auf -ieren`, `haben`, `NO ge-! stem + -t`, `telefoniert, fotografiert, studiert`],
+              [`Untrennbar (be-/ge-/ver-/er-/ent-)`, `haben`, `NO ge-!`, `bekommen, erkannt, gefallen, entschuldigt`],
+              [`Bewegung / Zustandsänderung`, `sein`, `ist + ge-...-en / prefix+ge-...`, `ist gegangen, gefahren, geflogen, angekommen`]
+            ]
+          },
+          {
+            title: `Präteritum of sein & haben + Adjectives with un-`,
+            note: `In spoken German, use Perfekt for almost all verbs, EXCEPT "sein" and "haben"—which use Präteritum ("war", "hatte")!`,
+            headers: [`Pronoun`, `sein → war`, `haben → hatte`, `Wortbildung: un-`],
+            rows: [
+              [`ich / er / sie / es`, `war`, `hatte`, `sympathisch → unsympathisch`],
+              [`du`, `warst`, `hattest`, `pünktlich → unpünktlich`],
+              [`wir / sie / Sie`, `waren`, `hatten`, `freundlich → unfreundlich`],
+              [`ihr`, `wart`, `hattet`, `möglich → unmöglich`]
+            ]
+          }
+        ],
+        ruleCallout: `The "NO ge-" Rule for Partizip II: Never add "ge-" to verbs ending in "-ieren" (telefoniert) OR verbs starting with inseparable prefixes: be-, emp-, ent-, er-, ge-, miss-, ver-, zer- (bekommen, verstanden, erklärt).`,
+        mindMap: {
+          center: `M10: Past & Travel`,
+          branches: [
+            { id: `hab`, label: `Perfekt mit haben`, detail: `Default for ~90% of verbs: hat gemacht, hat geschrieben, hat angerufen, hat telefoniert.` },
+            { id: `sei`, label: `Perfekt mit sein`, detail: `Motion A→B or state change: ist gegangen, ist geflogen, ist eingestiegen, ist gewesen.` },
+            { id: `noge`, label: `NO ge- Prefixes`, detail: `-ieren (fotografiert) & be-/ver-/er-/ent-/ge- (bekommen, erkannt, gefallen).` },
+            { id: `prat`, label: `war & hatte`, detail: `Use Präteritum for sein/haben: "Gestern war ich in Wien und hatte viel Spaß."` }
+          ]
+        },
+        caseStudy: {
+          title: `Practical Case 10: Sharing Weekend & Vacation Stories`,
+          context: `Two colleagues discuss their trips on Monday morning.`,
+          turns: [
+            { sp: `Nina`, alt: false, de: `Hallo Tim! Wie war dein Wochenende in Berlin?`, en: `Hi Tim! How was your weekend in Berlin?`, tag: `Präteritum war` },
+            { sp: `Tim`, alt: true, de: `Es war super, aber am Freitag hatte ich Stress. Mein Zug ist zu spät abgefahren.`, en: `It was great, but on Friday I had stress. My train departed too late.`, tag: `hatte + sein + abgefahren` },
+            { sp: `Nina`, alt: false, de: `Oh je! Was hast du dann am Samstag gemacht?`, en: `Oh dear! What did you do on Saturday then?`, tag: `haben + gemacht` },
+            { sp: `Tim`, alt: true, de: `Ich habe viel fotografiert und habe alte Freunde angerufen. Wir haben im Restaurant gegessen.`, en: `I took lots of photos and called old friends. We ate at a restaurant.`, tag: `-iert (no ge-) / angerufen / gegessen` },
+            { sp: `Nina`, alt: false, de: `Hast du auch ein Souvenir bekommen?`, en: `Did you also get a souvenir?`, tag: `bekommen (no ge-)` },
+            { sp: `Tim`, alt: true, de: `Ja, ich habe eine Tasse gekauft. Der Verkäufer war leider etwas unfreundlich.`, en: `Yes, I bought a mug. Unfortunately the seller was somewhat unfriendly.`, tag: `un- prefix` }
+          ],
+          clinicalNote: `Diagnostic Check: "essen" inserts a "g" in its irregular participle: "gegessen" (NOT *geessen!). And "bekommen" means "to receive/get", NOT "to become" (werden)!`
+        },
+        flashcards: [
+          { de: `Er hat viel telefoniert.`, en: `He telephoned a lot.`, note: `-ieren verbs NEVER take ge-` },
+          { de: `Sie hat das Paket bekommen.`, en: `She received the package.`, note: `Inseparable prefix be- takes NO ge-` },
+          { de: `Ich bin nach Rom geflogen.`, en: `I flew to Rome.`, note: `Motion A→B takes auxiliary "sein"` },
+          { de: `Der Zug ist angekommen.`, en: `The train arrived.`, note: `Separable motion verb: ist + an-ge-kommen` },
+          { de: `Ich habe meine Mutter angerufen.`, en: `I called my mother.`, note: `Separable verb puts ge- between prefix & stem` },
+          { de: `Gestern war ich müde.`, en: `Yesterday I was tired.`, note: `Always prefer Präteritum "war" over "bin gewesen"` },
+          { de: `Wir hatten gutes Wetter.`, en: `We had good weather.`, note: `Prefer Präteritum "hatten"` },
+          { de: `Er hat ein Buch geschrieben.`, en: `He wrote a book.`, note: `Irregular -en participle (schreiben → geschrieben)` }
+        ],
+        quiz: [
+          { q: `Form the Perfekt: "Am Sonntag ___ wir nach Hamburg ___." (fahren)`, opts: [`haben / gefahren`, `sind / gefahren`, `sind / gefahrt`, `haben / gefahrt`], ans: 1, rat: `"fahren" indicates movement from A to B, so it uses "sein" ("sind") + irregular participle "gefahren".` },
+          { q: `Which Partizip II is correct for "telefonieren"?`, opts: [`getelefoniert`, `telefonieren`, `telefoniert`, `getelefonieren`], ans: 2, rat: `Verbs ending in -ieren never take the "ge-" prefix: "telefoniert".` },
+          { q: `Which Partizip II is correct for "einkaufen"?`, opts: [`geeinkauft`, `eingekauft`, `einkauft`, `eingekaufen`], ans: 1, rat: `For separable verbs, "ge-" goes between the prefix and the stem: "eingekauft".` },
+          { q: `Complete: "Ich ___ gestern meinen Schlüssel ___." (verlieren/vergessen pattern: vergessen)`, opts: [`habe / gevergessen`, `bin / vergessen`, `habe / vergessen`, `habe / vergesst`], ans: 2, rat: `Inseparable prefix "ver-" rejects "ge-": "habe vergessen".` },
+          { q: `Choose the right Präteritum: "Letzte Woche ___ du krank und ___ Fieber."`, opts: [`warst / hattest`, `war / hatte`, `wart / hattet`, `bist / hast`], ans: 0, rat: `2nd-person singular (du) Präteritum forms are "warst" and "hattest".` },
+          { q: `Select the correct Partizip II of "essen":`, opts: [`geesst`, `geessen`, `gegessen`, `essen`], ans: 2, rat: `"essen" has the irregular Partizip II "gegessen".` },
+          { q: `Complete: "Der Zug ___ um 10:15 Uhr ___." (ankommen)`, opts: [`hat / angekommen`, `ist / angekommen`, `ist / geankommen`, `hat / angekommt`], ans: 1, rat: `"ankommen" marks arrival (change of place/state) → "ist angekommen".` },
+          { q: `Which sentence uses "un-" negation accurately?`, opts: [`Das Essen war ungut.`, `Der Kollege war unsympathisch.`, `Die Stadt ist ungroß.`, `Das Zimmer ist unklein.`], ans: 1, rat: `"sympathisch → unsympathisch" is a standard German un- antonym pair.` },
+          { q: `Complete: "Ich ___ meine Nachbarin sofort ___." (erkennen)`, opts: [`habe / geerkannt`, `habe / erkannt`, `bin / erkannt`, `habe / erkonnt`], ans: 1, rat: `"er-" is an inseparable prefix (no ge-): "habe erkannt".` },
+          { q: `Where does the Partizip II sit in a German statement?`, opts: [`Position 2`, `Right after the subject`, `At the very end of the clause`, `Position 1`], ans: 2, rat: `Perfekt forms a Satzklammer: auxiliary (haben/sein) in Pos 2, Partizip II at the very end.` }
+        ]
+      },
+      {
+        id: 11,
+        code: `L11`,
+        title: `Was ziehe ich an? Dativ, Akkusativ & Komparation`,
+        themes: `Clothing, colors, Akkusativ & Dativ personal pronouns, Dative verbs (gefallen/passen/stehen/helfen), dies-/welch-, Komparativ/Superlativ`,
+        accent: `accent-yellow`,
+        grammarTables: [
+          {
+            title: `Personal Pronouns (Nom / Akk / Dat) & Verben mit Dativ`,
+            note: `Dative verbs (gehören, gefallen, passen, stehen, helfen, danken) take the person in DATIV: "Das Hemd gefällt mir!"`,
+            headers: [`Nominativ`, `Akkusativ (wen/was?)`, `Dativ (wem?)`, `Dative Verb Examples`],
+            rows: [
+              [`ich`, `mich`, `mir`, `Das gehört mir.`],
+              [`du`, `dich`, `dir`, `Das Hemd gefällt dir / steht dir.`],
+              [`er / es`, `ihn / es`, `ihm`, `Die Jacke passt ihm. Das hilft ihm.`],
+              [`sie`, `sie`, `ihr`, `Ich danke ihr.`],
+              [`wir / ihr`, `uns / euch`, `uns / euch`, `Können Sie uns helfen?`],
+              [`sie / Sie`, `sie / Sie`, `ihnen / Ihnen`, `Der Mantel steht Ihnen sehr gut!`]
+            ]
+          },
+          {
+            title: `Komparativ, Superlativ, Vergleiche (als/wie) & dies-/welch-`,
+            note: `Equality = "genauso ... wie"; Inequality = Komparativ + "als". Short adjectives a/o/u often take Umlaut!`,
+            headers: [`Positiv`, `Komparativ (-er)`, `Superlativ (am -sten)`, `dies- / welch- (Nom & Akk)`],
+            rows: [
+              [`gut / gern / viel`, `besser / lieber / mehr`, `am besten / liebsten / meisten`, `Maskulin: dieser (Nom) / diesen (Akk)`],
+              [`alt / groß / klug`, `älter / größer / klüger`, `am ältesten / größten / klügsten`, `Neutrum: dieses / welches`],
+              [`lustig / billig`, `lustiger / billiger`, `am lustigsten / billigsten`, `Feminin/Plural: diese / welche`]
+            ]
+          }
+        ],
+        ruleCallout: `als vs. wie: Use "wie" for EQUAL comparison ("Das Hemd ist genauso teuer wie die Hose"). Use "als" for UNEQUAL comparison ("Das Hemd gefällt mir besser als die Hose").`,
+        mindMap: {
+          center: `M11: Shopping & Comparison`,
+          branches: [
+            { id: `dverb`, label: `Verben mit Dativ`, detail: `gefallen (like), passen (fit), stehen (suit), gehören (belong), helfen (help), danken (thank) → mir/dir/ihm/ihr/Ihnen.` },
+            { id: `apron`, label: `Akkusativ Pronouns`, detail: `mich, dich, ihn, es, sie, uns, euch, sie/Sie ("Holst du mich bitte ab?").` },
+            { id: `komp`, label: `Komparativ & Superlativ`, detail: `+er / am -(e)sten. Irregular: gut→besser→am besten; gern→lieber→am liebsten; viel→mehr→am meisten.` },
+            { id: `dies`, label: `dies- & welch-`, detail: `Follow definite article endings: Welcher Pullover (m Nom)? Ich kaufe diesen Pullover (m Akk)!` }
+          ]
+        },
+        caseStudy: {
+          title: `Practical Case 11: Shopping & Exchanging Clothes in a Boutique`,
+          context: `Julia tries on a coat and asks the shop assistant for advice.`,
+          turns: [
+            { sp: `Verkäufer`, alt: false, de: `Guten Tag! Kann ich Ihnen helfen?`, en: `Good day! Can I help you?`, tag: `helfen + Dativ (Ihnen)` },
+            { sp: `Julia`, alt: true, de: `Ja, bitte! Welcher Mantel passt zu dieser Hose?`, en: `Yes, please! Which coat goes with these trousers?`, tag: `Welcher (m Nom) / zu dieser (f Dat)` },
+            { sp: `Verkäufer`, alt: false, de: `Dieser blaue Mantel steht Ihnen fantastisch!`, en: `This blue coat suits you fantastically!`, tag: `stehen + Dativ (Ihnen)` },
+            { sp: `Julia`, alt: true, de: `Er gefällt mir sehr, aber er ist teurer als der schwarze Mantel.`, en: `I like it very much, but it's more expensive than the black coat.`, tag: `gefallen + mir / Komparativ + als` },
+            { sp: `Verkäufer`, alt: false, de: `Stimmt, aber die Qualität ist besser, und Sie tragen ihn am liebsten im Winter.`, en: `True, but the quality is better, and you wear it most gladly in winter.`, tag: `besser / ihn (m Akk) / am liebsten` }
+          ],
+          clinicalNote: `Diagnostic Check: "gefallen" flips subject and object compared to English! "Der Mantel gefällt mir" literally means "The coat pleases me" (coat = Nom, me = Dativ).`
+        },
+        flashcards: [
+          { de: `Holst du mich bitte ab?`, en: `Will you pick me up, please?`, note: `abholen + Akkusativ pronoun (mich)` },
+          { de: `Die Jacke steht dir gut.`, en: `The jacket looks good on you.`, note: `stehen + Dativ (dir)` },
+          { de: `Das Buch gehört ihm.`, en: `The book belongs to him.`, note: `gehören + Dativ (ihm)` },
+          { de: `gut – besser – am besten`, en: `good – better – the best`, note: `Irregular comparison triad` },
+          { de: `gern – lieber – am liebsten`, en: `gladly – rather – most of all`, note: `Expressing preferences` },
+          { de: `viel – mehr – am meisten`, en: `much – more – the most`, note: `Quantity comparison` },
+          { de: `besser als / genauso gut wie`, en: `better than / just as good as`, note: `als = unequal; wie = equal` },
+          { de: `Welchen Pullover magst du?`, en: `Which sweater do you like?`, note: `der Pullover → Welchen (m Akk)` }
+        ],
+        quiz: [
+          { q: `Complete: "Der neue Mantel ___ ___ sehr gut!" (pleases him)`, opts: [`gefällt / ihn`, `gefällt / ihm`, `gefallt / ihm`, `gefällt / er`], ans: 1, rat: `"gefallen" governs Dativ; the dative pronoun for "er" is "ihm".` },
+          { q: `Complete: "Ich komme um 10 Uhr an. Holst du ___ ab?"`, opts: [`mir`, `ich`, `mich`, `mein`], ans: 2, rat: `"abholen" takes a direct object in Accusative: "mich".` },
+          { q: `Complete the comparison: "Das Hemd gefällt mir ___ ___ die Hose."`, opts: [`guter / wie`, `besser / wie`, `besser / als`, `lieber / wie`], ans: 2, rat: `Irregular comparative of gut is "besser", and unequal comparison always uses "als".` },
+          { q: `Complete: "Lila mag sie genauso gern ___ Rosa."`, opts: [`als`, `wie`, `mehr`, `am`], ans: 1, rat: `Equal comparison ("genauso ... wie") uses "wie".` },
+          { q: `What is the Superlativ of "gern"?`, opts: [`am gernsten`, `am besten`, `am liebsten`, `am meisten`], ans: 2, rat: `gern → lieber → am liebsten.` },
+          { q: `Complete: "___ Rock (der) kaufst du?"`, opts: [`Welcher`, `Welche`, `Welches`, `Welchen`], ans: 3, rat: `"kaufen" triggers Accusative; masculine "der Rock" becomes "Welchen Rock".` },
+          { q: `Complete: "Kann ich ___ (you, informal pl.) helfen?"`, opts: [`ihr`, `euer`, `euch`, `uns`], ans: 2, rat: `"helfen" takes Dativ; the dative pronoun for "ihr" is "euch".` },
+          { q: `What is the Komparativ of "alt" and "groß"?`, opts: [`alter / großter`, `älter / größer`, `alt / groß`, `ältest / größest`], ans: 1, rat: `Monosyllabic adjectives with a/o/u add an Umlaut + -er: älter, größer.` },
+          { q: `Complete: "Die Schuhe (Pl.) ___ mir nicht; sie sind zu klein."`, opts: [`passt`, `passen`, `passst`, `gepasst`], ans: 1, rat: `"Die Schuhe" is the plural subject of "passen", requiring plural "passen".` },
+          { q: `Complete: "Danke! Ich danke ___ (her) für das Geschenk."`, opts: [`sie`, `ihr`, `ihm`, `ihnen`], ans: 1, rat: `"danken" governs Dativ; the dative pronoun for "sie" (she) is "ihr".` }
+        ]
+      },
+      {
+        id: 12,
+        code: `L12`,
+        title: `Jahreszeiten, Wetter, Ferien & Feste`,
+        themes: `Weather, seasons, months (im), Ordinalzahlen & dates, Modal verb wollen, conjunction denn, Konjunktiv II würde gern, -los`,
+        accent: `accent-black`,
+        grammarTables: [
+          {
+            title: `Ordinal Numbers (Ordinalzahlen) & Dates (Datum)`,
+            note: `1–19 add -te; 20 and above add -ste! After "am", add an extra -n (-ten / -sten).`,
+            headers: [`Range`, `Nom (Heute ist der...)`, `Dativ (Am... / Vom... bis zum...)`, `Irregulars`],
+            rows: [
+              [`1.–19. (+ -te)`, `der vierte Januar`, `am vierten Januar`, `1.: der erste (am ersten)`],
+              [`1.–19. (+ -te)`, `der achte Mai`, `vom achten bis zum zwölften Mai`, `3.: der dritte (am dritten)`],
+              [`20.+ (+ -ste)`, `der zwanzigste Juli`, `am zwanzigsten Juli`, `7.: der siebte (am siebten)`],
+              [`20.+ (+ -ste)`, `der einunddreißigste`, `am einunddreißigsten Dezember`, `8.: der achte (only one t!)`]
+            ]
+          },
+          {
+            title: `wollen, Konjunktiv II (würde gern), denn (Pos 0) & -los`,
+            note: `"denn" (because) sits in Position 0—it does NOT push the verb to the end!`,
+            headers: [`Topic`, `Conjugation / Rule`, `Example`],
+            rows: [
+              [`Modalverb wollen (desire/plan)`, `ich/er will, du willst, wir wollen, ihr wollt`, `Ich will Liedermacher werden.`],
+              [`Konjunktiv II (würde gern)`, `ich/er würde, du würdest, wir würden`, `Ich würde gern mit dir feiern!`],
+              [`Konjunktion denn (Pos 0!)`, `[Hauptsatz], denn [Subj] + [Verb Pos 2]`, `Es war wunderbar, denn wir hatten Traumwetter.`],
+              [`Temporale Präp. im`, `im + months & seasons`, `im Oktober / im Herbst / im Sommer`],
+              [`Wortbildung: -los`, `Nomen + -los (= without)`, `die Wolken → wolkenlos; die Arbeit → arbeitslos`]
+            ]
+          }
+        ],
+        ruleCallout: `Position 0 Conjunction "denn": Unlike "weil" (which comes at A2), "denn" keeps normal V2 word order: "Ich bleibe zu Hause, denn es regnet stark."`,
+        mindMap: {
+          center: `M12: Seasons & Celebrations`,
+          branches: [
+            { id: `ord`, label: `Ordinalzahlen`, detail: `1–19: -te; 20+: -ste. Watch 1. (erste), 3. (dritte), 7. (siebte), 8. (achte). After "am": add -n!` },
+            { id: `wol`, label: `wollen & würde`, detail: `ich will (plan) vs. ich würde gern (polite wish / hypothetical).` },
+            { id: `denn`, label: `denn (Pos 0)`, detail: `Connects two V2 main clauses to give a reason: "..., denn wir hatten Traumwetter."` },
+            { id: `seas`, label: `im & -los`, detail: `im Winter / im Mai. Nomen + -los = without (wolkenlos = cloudless).` }
+          ]
+        },
+        caseStudy: {
+          title: `Practical Case 12: Planning a Summer Birthday Party`,
+          context: `Elena invites Lukas to her birthday celebration in July.`,
+          turns: [
+            { sp: `Elena`, alt: false, de: `Lukas, am zwanzigsten Juli habe ich Geburtstag! Ich will eine Gartenparty feiern.`, en: `Lukas, on July 20th it's my birthday! I want to celebrate a garden party.`, tag: `am + -sten (20+) / wollen` },
+            { sp: `Lukas`, alt: true, de: `Super! Ich würde sehr gern kommen! Aber feierst du nicht im Urlaub?`, en: `Great! I would love to come! Aren't you celebrating on vacation?`, tag: `würde gern (Konjunktiv II)` },
+            { sp: `Elena`, alt: false, de: `Nein, ich fahre erst vom fünfundzwanzigsten Juli bis zum achten August nach Italien.`, en: `No, I'm only going to Italy from July 25th to August 8th.`, tag: `vom ...ten bis zum ...ten` },
+            { sp: `Lukas`, alt: true, de: `Perfekt! Im Juli ist das Wetter meistens sonnig und wolkenlos.`, en: `Perfect! In July the weather is mostly sunny and cloudless.`, tag: `im + month / -los adjective` },
+            { sp: `Elena`, alt: false, de: `Ich hoffe es, denn wir wollen draußen grillen.`, en: `I hope so, because we want to grill outside.`, tag: `denn (Pos 0) + V2` }
+          ],
+          clinicalNote: `Diagnostic Check: Always remember the -n ending on dates after "am" ("Heute ist der dritte Mai" vs. "Am dritten Mai...").`
+        },
+        flashcards: [
+          { de: `Heute ist der erste Mai.`, en: `Today is May 1st.`, note: `Nominative ordinal: der erste` },
+          { de: `Am dritten Oktober`, en: `On October 3rd`, note: `am + Dativ adds -n: am dritten` },
+          { de: `Am einundzwanzigsten Juni`, en: `On June 21st`, note: `20+ uses -sten after am` },
+          { de: `Ich will nach Wien fahren.`, en: `I want to travel to Vienna.`, note: `Modal verb wollen (ich/er will)` },
+          { de: `Ich würde gern mit dir feiern.`, en: `I would love to celebrate with you.`, note: `Konjunktiv II polite wish` },
+          { de: `..., denn wir hatten Sonne.`, en: `..., because we had sun.`, note: `denn keeps V2 word order (Pos 0)` },
+          { de: `im Herbst / im Oktober`, en: `in autumn / in October`, note: `Seasons & months take "im"` },
+          { de: `wolkenlos`, en: `cloudless (without clouds)`, note: `Nomen + -los adjective formation` }
+        ],
+        quiz: [
+          { q: `Complete the date: "Heute ist der ___ (3rd) August."`, opts: [`drei`, `dreite`, `dritte`, `dritten`], ans: 2, rat: `"3rd" is irregular: "der dritte". Because it's Nominative after "ist", there is no -n.` },
+          { q: `Complete: "Wir fliegen am ___ (24th) Dezember."`, opts: [`vierundzwanzigste`, `vierundzwanzigsten`, `vierundzwanzigte`, `vierundzwanzig`], ans: 1, rat: `20 and above use -ste, and "am" triggers Dativ -n: "am vierundzwanzigsten".` },
+          { q: `Which preposition pairs with "Sommer" and "November"?`, opts: [`am`, `um`, `im`, `zu`], ans: 2, rat: `Months and seasons always take "im" (in dem).` },
+          { q: `Complete the Konjunktiv II wish: "Ich ___ gern eine Weltreise machen."`, opts: [`will`, `werde`, `würde`, `wurde`], ans: 2, rat: `"ich würde gern + Infinitiv" expresses a polite or hypothetical wish.` },
+          { q: `Join with "denn": "Wir bleiben hier, ___."`, opts: [`denn es regnet stark`, `denn regnet es stark`, `denn stark es regnet`, `denn es stark regnet`], ans: 0, rat: `"denn" occupies Position 0 and preserves standard V2 syntax ("es regnet stark").` },
+          { q: `Conjugate "wollen" for "er":`, opts: [`er wollt`, `er willt`, `er will`, `er wollen`], ans: 2, rat: `"wollen" shifts o→i in singular and drops the -t ending: "ich/er will".` },
+          { q: `What does "arbeitslos" mean?`, opts: [`full of work`, `without work (unemployed)`, `hardworking`, `at work`], ans: 1, rat: `The suffix "-los" attaches to nouns to mean "without".` },
+          { q: `Complete: "Der Urlaub dauert vom ___ bis zum ___ Juli." (7th to 15th)`, opts: [`siebte / fünfzehnte`, `siebten / fünfzehnten`, `siebenten / fünfzehn`, `siebten / fünfzehnte`], ans: 1, rat: `Both "vom" (von dem) and "zum" (zu dem) are Dativ, requiring -ten on both ordinals.` },
+          { q: `How do you say "the 8th of March" in Nominative?`, opts: [`der achtte März`, `der achte März`, `der achten März`, `am achte März`], ans: 1, rat: `Because "acht" already ends in -t, only -e is added: "der achte".` },
+          { q: `Conjugate "würden" for "wir":`, opts: [`wir würde`, `wir wurdet`, `wir würden`, `wir wollen`], ans: 2, rat: `1st/3rd person plural of Konjunktiv II is "wir/sie/Sie würden".` }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. 50-QUESTION CUMULATIVE MASTER EXAMINATION (GOETHE / TELC A1 STYLE)
+    // =========================================================================
+    const EXAM_QUESTIONS = [
+      { id: 1, cat: `Syntax`, q: `Which sentence has correct German word order?`, opts: [`Morgen ich fahre nach Köln.`, `Morgen fahre ich nach Köln.`, `Ich morgen fahre nach Köln.`, `Fahre morgen ich nach Köln.`], ans: 1, rat: `V2 Rule: When "Morgen" is in Pos 1, "fahre" stays in Pos 2 and "ich" moves to Pos 3.` },
+      { id: 2, cat: `Verbs`, q: `Complete: "Woher ___ du und wo ___ ihr jetzt?"`, opts: [`kommst / wohnen`, `kommt / wohnt`, `kommst / wohnt`, `kommen / wohnst`], ans: 2, rat: `du takes -st (kommst); ihr takes -t (wohnt).` },
+      { id: 3, cat: `Articles`, q: `Complete: "Das ist ___ Tisch (der), aber ich brauche ___ Lampe (die)."`, opts: [`ein / eine`, `einen / eine`, `ein / einen`, `eine / ein`], ans: 0, rat: `"ist" takes Nominative (ein Tisch); "brauchen" takes Accusative, where feminine stays "eine Lampe".` },
+      { id: 4, cat: `Cases`, q: `Complete: "Hast du ___ neuen Schlüssel (der)?"`, opts: [`der`, `den`, `dem`, `ein`], ans: 1, rat: `"haben" governs Accusative; masculine "der" becomes "den".` },
+      { id: 5, cat: `Pronouns`, q: `Replace the noun: "Das Bett kostet 500 Euro. ___ ist sehr bequem."`, opts: [`Er`, `Sie`, `Es`, `Das`], ans: 2, rat: `Neuter "das Bett" is replaced by "Es".` },
+      { id: 6, cat: `Negation`, q: `Respond affirmatively: "Sprichst du kein Spanisch?"`, opts: [`Ja, ich spreche Spanisch.`, `Doch, ich spreche Spanisch.`, `Nein, ich spreche Spanisch.`, `Nicht, ich spreche Spanisch.`], ans: 1, rat: `"Doch" contradicts a negative question containing "kein" or "nicht".` },
+      { id: 7, cat: `Verbs`, q: `Select the 3rd-person singular of "essen":`, opts: [`er esst`, `er isst`, `er esset`, `er est`], ans: 1, rat: `"essen" undergoes e→i stem change: "er isst".` },
+      { id: 8, cat: `Verbs`, q: `Select the 2nd-person singular of "nehmen":`, opts: [`du nehmst`, `du nimst`, `du nimmst`, `du nimmt`], ans: 2, rat: `"nehmen" changes to "du nimmst" (double m).` },
+      { id: 9, cat: `Cases`, q: `Complete: "Ich trinke ___ Kaffee (der), ich trinke lieber Tee."`, opts: [`nicht`, `kein`, `keine`, `keinen`], ans: 3, rat: `"trinken" + masculine noun in Accusative negates with "keinen".` },
+      { id: 10, cat: `Plurals`, q: `What is the plural of "das Notizbuch"?`, opts: [`die Notizbuchs`, `die Notizbuche`, `die Notizbücher`, `die Notizbuchen`], ans: 2, rat: `"das Buch / Notizbuch" takes the ¨-er plural: "die Notizbücher".` },
+      { id: 11, cat: `Word Formation`, q: `What is the gender of "die Schokolade + der Kuchen"?`, opts: [`die Schokoladenkuchen`, `das Schokoladenkuchen`, `der Schokoladenkuchen`, `den Schokoladenkuchen`], ans: 2, rat: `The final noun ("der Kuchen") dictates masculine "der".` },
+      { id: 12, cat: `Syntax`, q: `Complete with "anrufen": "Wann ___ du mich ___?"`, opts: [`anrufst / —`, `rufst / an`, `ruft / an`, `rufst / auf`], ans: 1, rat: `Separable prefix "an-" moves to the end in W-Fragen.` },
+      { id: 13, cat: `Time`, q: `What time is "Viertel vor neun"?`, opts: [`9:15`, `8:45`, `9:45`, `8:15`], ans: 1, rat: `"Viertel vor neun" = quarter to nine = 8:45.` },
+      { id: 14, cat: `Prepositions`, q: `Complete: "Der Kurs findet ___ Dienstag ___ 18 Uhr statt."`, opts: [`um / am`, `am / um`, `im / um`, `in / am`], ans: 1, rat: `Days take "am"; clock times take "um".` },
+      { id: 15, cat: `Prepositions`, q: `Which phrase is correct for "at night"?`, opts: [`am Nacht`, `um Nacht`, `in der Nacht`, `im Nacht`], ans: 2, rat: `Fixed exception: "in der Nacht".` },
+      { id: 16, cat: `Verbs`, q: `Complete: "Am Wochenende ___ er bis 10 Uhr." (schlafen)`, opts: [`schlaft`, `schläft`, `schlafen`, `schläfst`], ans: 1, rat: `"schlafen" shifts a→ä in 3rd-person singular: "er schläft".` },
+      { id: 17, cat: `Possessives`, q: `Otto has a kitchen (die Küche). "Da ist ___ Küche."`, opts: [`sein`, `seine`, `ihr`, `ihre`], ans: 1, rat: `Male owner (sein-) + feminine Nominative (-e): "seine Küche".` },
+      { id: 18, cat: `Possessives`, q: `Anna has a dog (der Hund). "Ich mag ___ Hund."`, opts: [`sein`, `ihr`, `ihren`, `seinen`], ans: 2, rat: `Female owner (ihr-) + masculine Accusative (-en): "ihren Hund".` },
+      { id: 19, cat: `Genitive`, q: `Rewrite "das Auto von Thomas" using Genitiv bei Eigennamen:`, opts: [`Thomas' Auto`, `Thomass Auto`, `der Thomas Auto`, `Auto von Thomas'`], ans: 0, rat: `Names ending in -s/-z/-x take an apostrophe in Genitive: "Thomas' Auto" (otherwise -s, e.g., Ottos).` },
+      { id: 20, cat: `Cases`, q: `Complete: "Das Café ist neben ___ Post (die)."`, opts: [`die`, `dem`, `der`, `den`], ans: 2, rat: `Static "neben" + feminine noun requires Dativ: "der Post".` },
+      { id: 21, cat: `Cases`, q: `Complete: "Die Kinder spielen zwischen ___ (die Häuser)."`, opts: [`die Häuser`, `den Häuser`, `den Häusern`, `dem Häusern`], ans: 2, rat: `Plural Dativ uses "den" + "-n" on the noun: "den Häusern".` },
+      { id: 22, cat: `Prepositions`, q: `Complete: "Ich fahre ___ Zug (der) ___ München."`, opts: [`mit den / zu`, `mit dem / nach`, `mit der / nach`, `im / zu`], ans: 1, rat: `"mit dem Zug" (Dativ) + "nach München" (cities take nach).` },
+      { id: 23, cat: `Prepositions`, q: `Complete: "Gehst du heute ___ Arzt (der)?"`, opts: [`nach dem`, `zum`, `zur`, `beim`], ans: 1, rat: `Movement to a person/place uses "zu + dem" = "zum Arzt".` },
+      { id: 24, cat: `Imperative`, q: `Choose the informal du-Imperativ of "lesen" (e→ie):`, opts: [`Les das Buch!`, `Liest das Buch!`, `Lies das Buch!`, `Lesen das Buch!`], ans: 2, rat: `e→ie vowel shift stays in du-Imperative: "Lies!"` },
+      { id: 25, cat: `Imperative`, q: `Choose the formal Sie-Imperativ of "haben":`, opts: [`Hab Sie Geduld!`, `Haben Sie Geduld!`, `Hat Sie Geduld!`, `Seien Sie Geduld!`], ans: 1, rat: `Formal imperative of haben: "Haben Sie...!"` },
+      { id: 26, cat: `Modals`, q: `Complete: "Wir ___ heute leider nicht kommen." (cannot)`, opts: [`kann`, `könnt`, `können`, `müssen`], ans: 2, rat: `1st-person plural "wir" uses "können".` },
+      { id: 27, cat: `Modals`, q: `Complete: "Man ___ im Museum nicht fotografieren." (prohibited)`, opts: [`muss`, `darf`, `soll`, `will`], ans: 1, rat: `Prohibition = "nicht dürfen" ("Man darf nicht...").` },
+      { id: 28, cat: `Modals`, q: `Choose the correct word order with modal + separable verb:`, opts: [`Ich muss um 6 Uhr stehe auf.`, `Ich muss aufstehen um 6 Uhr.`, `Ich muss um 6 Uhr aufstehen.`, `Ich aufstehen muss um 6 Uhr.`], ans: 2, rat: `Modal in Pos 2, unsplit infinitive at the very end.` },
+      { id: 29, cat: `Prepositions`, q: `Complete: "Sie geht ___ (her mobile = das Handy) spazieren."`, opts: [`ohne ihrem Handy`, `ohne ihr Handy`, `mit ihr Handy`, `mit ihren Handy`], ans: 1, rat: `"ohne" governs Accusative; neuter "ihr" stays "ihr Handy".` },
+      { id: 30, cat: `Prepositions`, q: `Complete: "___ (1 week = die Woche) war ich im Krankenhaus." (ago)`, opts: [`Für eine Woche`, `Vor einer Woche`, `Vor eine Woche`, `In eine Woche`], ans: 1, rat: `"vor" (ago) governs Dativ; feminine "eine" becomes "einer".` },
+      { id: 31, cat: `Prepositions`, q: `Complete: "Ich fliege ___ (10 days) nach Spanien." (duration)`, opts: [`vor zehn Tagen`, `für zehn Tage`, `in zehn Tagen`, `seit zehn Tage`], ans: 1, rat: `"für" expresses intended duration (+ Akkusativ).` },
+      { id: 32, cat: `Possessives`, q: `Complete: "Kinder, wo ist ___ Lehrer?" (euer)`, opts: [`eure`, `euer`, `euren`, `eurer`], ans: 1, rat: `Masculine Nominative "der Lehrer" takes uninflected "euer".` },
+      { id: 33, cat: `Past`, q: `Form Perfekt: "Gestern ___ ich den ganzen Tag ___." (arbeiten)`, opts: [`bin / gearbeitet`, `habe / gearbeiten`, `habe / gearbeitet`, `hatte / gearbeitet`], ans: 2, rat: `Regular verb without motion uses "habe" + "gearbeitet".` },
+      { id: 34, cat: `Past`, q: `Form Perfekt: "Wann ___ ihr gestern ___?" (ankommen)`, opts: [`habt / angekommen`, `seid / angekommen`, `seid / geankommen`, `wart / angekommen`], ans: 1, rat: `Motion/arrival verb "ankommen" uses "sein" (ihr seid) + "angekommen".` },
+      { id: 35, cat: `Past`, q: `Form Perfekt: "Er ___ eine E-Mail ___." (schreiben)`, opts: [`hat / geschreibt`, `ist / geschrieben`, `hat / geschrieben`, `hat / geschreiben`], ans: 2, rat: `Irregular Partizip II of schreiben is "geschrieben" with "haben".` },
+      { id: 36, cat: `Past`, q: `Form Perfekt: "Wir ___ gestern lange ___." (fernsehen)`, opts: [`haben / gefernsehen`, `haben / ferngesehen`, `sind / ferngesehen`, `haben / fernsehen`], ans: 1, rat: `Separable irregular verb places ge- inside: "ferngesehen".` },
+      { id: 37, cat: `Past`, q: `Form Perfekt: "Sie ___ die Rechnung schon ___." (bezahlen)`, opts: [`hat / gebezahlt`, `hat / bezahlt`, `ist / bezahlt`, `hat / bezählen`], ans: 1, rat: `Inseparable prefix "be-" rejects "ge-": "hat bezahlt".` },
+      { id: 38, cat: `Past`, q: `Form Perfekt: "Ich ___ gestern im Museum ___." (fotografieren)`, opts: [`habe / gefotografiert`, `habe / fotografiert`, `bin / fotografiert`, `habe / fotografieren`], ans: 1, rat: `Verbs ending in -ieren reject "ge-": "habe fotografiert".` },
+      { id: 39, cat: `Past`, q: `Complete Präteritum: "Letztes Jahr ___ wir in Italien und ___ viel Glück."`, opts: [`waren / hatten`, `sind / haben`, `wart / hattet`, `waren / haben`], ans: 0, rat: `1st-person plural Präteritum: "wir waren / wir hatten".` },
+      { id: 40, cat: `Pronouns`, q: `Complete: "Kennst du Paul? Ja, ich treffe ___ heute."`, opts: [`er`, `ihm`, `ihn`, `sein`], ans: 2, rat: `"treffen" takes a direct object in Accusative: masculine "er" becomes "ihn".` },
+      { id: 41, cat: `Pronouns`, q: `Complete: "Wie gefällt ___ (you, informal sg.) mein neues Kleid?"`, opts: [`du`, `dich`, `dir`, `dein`], ans: 2, rat: `"gefallen" governs Dativ: "dir".` },
+      { id: 42, cat: `Pronouns`, q: `Complete: "Der Chef dankt ___ (them) für die gute Arbeit."`, opts: [`sie`, `ihr`, `ihnen`, `euch`], ans: 2, rat: `"danken" governs Dativ; 3rd-person plural "sie" becomes "ihnen".` },
+      { id: 43, cat: `Comparison`, q: `Complete: "Kaffee trinke ich ___ als Tee, aber Kakao trinke ich ___."`, opts: [`besser / am besten`, `lieber / am liebsten`, `mehr / am meisten`, `gerner / am gernsten`], ans: 1, rat: `gern → lieber → am liebsten.` },
+      { id: 44, cat: `Comparison`, q: `Complete: "Berlin ist ___ ___ München." (larger than)`, opts: [`großer wie`, `größer wie`, `größer als`, `am größten als`], ans: 2, rat: `groß → größer + "als" for unequal comparison.` },
+      { id: 45, cat: `Comparison`, q: `Complete: "Mein Bruder ist genauso alt ___ ich."`, opts: [`als`, `wie`, `so`, `denn`], ans: 1, rat: `Equal comparison uses "genauso ... wie".` },
+      { id: 46, cat: `Pronouns`, q: `Complete: "___ Schuhe (Pl.) findest du schön? — ___ schwarzen hier."`, opts: [`Welcher / Dieser`, `Welche / Diese`, `Welchen / Diesen`, `Welches / Dieses`], ans: 1, rat: `Plural Accusative takes "-e": "Welche Schuhe ... Diese schwarzen".` },
+      { id: 47, cat: `Dates`, q: `Complete: "Mein Geburtstag ist am ___ (1st) Februar."`, opts: [`erste`, `ersten`, `eins`, `erstem`], ans: 1, rat: `Date after "am" takes Dativ -n: "am ersten Februar".` },
+      { id: 48, cat: `Dates`, q: `Complete: "Heute ist der ___ (7th) Oktober."`, opts: [`siebente`, `siebte`, `siebten`, `sieben`], ans: 1, rat: `Standard Nominative form of 7th is "der siebte".` },
+      { id: 49, cat: `Syntax`, q: `Complete: "Ich nehme einen Schirm mit, ___ es regnet heute."`, opts: [`oder`, `aber`, `denn`, `und`], ans: 2, rat: `"denn" gives a reason ("because") while keeping V2 order.` },
+      { id: 50, cat: `Modals`, q: `Express a polite wish: "Wir ___ gern mit euch feiern!"`, opts: [`wollen`, `würden`, `werden`, `waren`], ans: 1, rat: `Konjunktiv II "würden gern + Infinitiv" expresses a polite wish.` }
+    ];
+
+    // =========================================================================
+    // 3. APPLICATION STATE & PERSISTENCE (notebookAppApi SHIM)
+    // =========================================================================
+    const DEFAULT_STATE = {
+      topMode: `course`,         // 'course' | 'dashboard' | 'exam'
+      currentModId: 1,
+      subTab: `theory`,          // 'theory' | 'diagram' | 'case' | 'cards' | 'quiz'
+      completedMods: [],
+      quizAnswers: {},           // { "m1_q0": selectedIdx }
+      flashcardKnown: {},        // { "m1_c0": true }
+      examAnswers: {},           // { "e1": selectedIdx }
+      examSubmitted: false,
+      showCaseEn: true,
+      activeDiagramMode: `v2`,   // 'v2' | 'cases' | 'perfekt'
+      activeSentencePreset: 0,
+      selectedMindNode: null
+    };
+
+    let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    let currentCardIdx = 0;
+    let isCardFlipped = false;
+
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) { /* safe fallback */ }
+    }
+
+    async function loadState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = Object.assign({}, DEFAULT_STATE, saved);
+          }
+        }
+      } catch (e) { /* safe fallback */ }
+    }
+
+    // =========================================================================
+    // 4. INTERACTIVE GRAMMAR DIAGRAM BUILDERS (V2 + CASES + PERFEKT)
+    // =========================================================================
+    const V2_PRESETS = [
+      { label: `Standard Statement`, p1: `Ich`, p2: `kaufe`, mid: `heute einen Mantel`, end: `—`, rule: `Subject in Pos 1, conjugated verb in Pos 2, Accusative masculine object (einen Mantel) in middle field.` },
+      { label: `Time-First Inversion`, p1: `Heute`, p2: `kaufe`, mid: `ich einen Mantel`, end: `—`, rule: `When Time moves to Pos 1, the Verb stays glued to Pos 2 and Subject shifts to Pos 3.` },
+      { label: `Separable Verb Bracket`, p1: `Vielleicht`, p2: `kaufe`, mid: `ich noch Obst`, end: `ein`, rule: `Separable verb "einkaufen" splits: conjugated stem in Pos 2, prefix "ein" at the end.` },
+      { label: `Modal Verb Bracket`, p1: `Ich`, p2: `muss`, mid: `heute Deutsch`, end: `lernen`, rule: `Modal verb in Pos 2 pushes the main verb in Infinitive form to the end.` },
+      { label: `Perfekt Past Bracket`, p1: `Gestern`, p2: `bin`, mid: `ich nach Wien`, end: `gefahren`, rule: `Auxiliary "sein" in Pos 2 + Partizip II "gefahren" at the very end.` },
+      { label: `Ja-/Nein-Frage (V1)`, p1: `— (Empty)`, p2: `Rufst`, mid: `du mich heute`, end: `an?`, rule: `Yes/No questions begin directly with the conjugated verb in Pos 1 (labeled P2 slot here as finite verb anchor).` }
+    ];
+
+    function renderDiagramHTML(mod) {
+      const mode = appState.activeDiagramMode || `v2`;
+      const presetIdx = Number(appState.activeSentencePreset || 0);
+      const preset = V2_PRESETS[presetIdx] || V2_PRESETS[0];
+
+      let vizContent = ``;
+      if (mode === `v2`) {
+        vizContent = `
+          <div class="diagram-controls">
+            <div class="field-group">
+              <label class="field-label" for="sel-v2-preset">Select Sentence Pattern</label>
+              <select id="sel-v2-preset" class="bauhaus-select" onchange="setV2Preset(this.value)">
+                ${V2_PRESETS.map((p, i) => `<option value="${i}" ${i === presetIdx ? `selected` : ``}>${p.label}</option>`).join(``)}
+              </select>
+            </div>
+          </div>
+          <svg viewBox="0 0 820 185" width="100%" role="img" aria-label="German V2 and Satzklammer Topology Flowchart">
+            <rect x="10" y="20" width="175" height="90" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3" />
+            <text x="24" y="45" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-surface-variant)">POSITION 1 (VORFELD)</text>
+            <text x="24" y="80" font-family="var(--font-headline)" font-size="18" font-weight="700" fill="var(--on-surface)">${preset.p1}</text>
+
+            <line x1="185" y1="65" x2="210" y2="65" stroke="var(--outline)" stroke-width="3" />
+            <polygon points="210,59 222,65 210,71" fill="var(--outline)" />
+
+            <rect x="222" y="14" width="175" height="102" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3" />
+            <text x="236" y="40" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-primary-container)">FINITE VERB (POS 2)</text>
+            <text x="236" y="78" font-family="var(--font-headline)" font-size="20" font-weight="700" fill="var(--on-primary-container)">${preset.p2}</text>
+
+            <line x1="397" y1="65" x2="422" y2="65" stroke="var(--outline)" stroke-width="3" />
+            <polygon points="422,59 434,65 422,71" fill="var(--outline)" />
+
+            <rect x="434" y="20" width="190" height="90" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3" />
+            <text x="448" y="45" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-surface-variant)">MITTELFELD</text>
+            <text x="448" y="80" font-family="var(--font-headline)" font-size="16" font-weight="700" fill="var(--on-surface)">${preset.mid}</text>
+
+            <line x1="624" y1="65" x2="649" y2="65" stroke="var(--outline)" stroke-width="3" />
+            <polygon points="649,59 661,65 649,71" fill="var(--outline)" />
+
+            <rect x="661" y="20" width="149" height="90" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="3" />
+            <text x="675" y="45" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-tertiary)">SATZENDE (END)</text>
+            <text x="675" y="80" font-family="var(--font-headline)" font-size="18" font-weight="700" fill="var(--on-tertiary)">${preset.end}</text>
+
+            <path d="M 310 116 L 310 152 L 735 152 L 735 110" fill="none" stroke="var(--secondary)" stroke-width="4" />
+            <rect x="435" y="138" width="170" height="28" fill="var(--on-surface)" />
+            <text x="520" y="156" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-primary)">SATZKLAMMER BRACKET</text>
+          </svg>
+          <div class="callout-rule"><strong>Topology Diagnostic:</strong> ${preset.rule}</div>
+        `;
+      } else if (mode === `cases`) {
+        vizContent = `
+          <svg viewBox="0 0 820 270" width="100%" role="img" aria-label="German A1 Case Decision Flowchart">
+            <rect x="20" y="20" width="220" height="64" fill="var(--primary)" stroke="var(--outline)" stroke-width="3" />
+            <text x="130" y="47" text-anchor="middle" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--on-primary)">1. IDENTIFY FUNCTION</text>
+            <text x="130" y="67" text-anchor="middle" font-family="var(--font-body)" font-size="12" fill="var(--on-primary)">Subject, Object, or Prep?</text>
+
+            <line x1="240" y1="52" x2="290" y2="52" stroke="var(--outline)" stroke-width="3" />
+            <line x1="265" y1="52" x2="265" y2="215" stroke="var(--outline)" stroke-width="3" />
+            <line x1="265" y1="135" x2="290" y2="135" stroke="var(--outline)" stroke-width="3" />
+            <line x1="265" y1="215" x2="290" y2="215" stroke="var(--outline)" stroke-width="3" />
+
+            <rect x="290" y="20" width="210" height="64" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3" />
+            <text x="304" y="44" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--on-surface)">NOMINATIV (Wer/Was?)</text>
+            <text x="304" y="66" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">Subject or after sein/heißen</text>
+
+            <rect x="290" y="103" width="210" height="64" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3" />
+            <text x="304" y="127" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--on-primary-container)">AKKUSATIV (Wen/Was?)</text>
+            <text x="304" y="149" font-family="var(--font-body)" font-size="12" fill="var(--on-primary-container)">Direct Obj, für, ohne, es gibt</text>
+
+            <rect x="290" y="185" width="210" height="64" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="3" />
+            <text x="304" y="209" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--on-tertiary)">DATIV (Wem / Wo?)</text>
+            <text x="304" y="231" font-family="var(--font-body)" font-size="12" fill="var(--on-tertiary)">mit/bei/zu/nach/vor, gefallen</text>
+
+            <line x1="500" y1="52" x2="535" y2="52" stroke="var(--outline)" stroke-width="3" />
+            <line x1="500" y1="135" x2="535" y2="135" stroke="var(--outline)" stroke-width="3" />
+            <line x1="500" y1="215" x2="535" y2="215" stroke="var(--outline)" stroke-width="3" />
+
+            <rect x="535" y="20" width="265" height="64" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="3" />
+            <text x="550" y="45" font-family="var(--font-headline)" font-size="14" font-weight="700" fill="var(--on-surface)">der · das · die · die</text>
+            <text x="550" y="66" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">ein · ein · eine · — (kein/keine)</text>
+
+            <rect x="535" y="103" width="265" height="64" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="3" />
+            <text x="550" y="128" font-family="var(--font-headline)" font-size="14" font-weight="700" fill="var(--on-surface)">DEN · das · die · die</text>
+            <text x="550" y="149" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">EINEN · ein · eine · keine</text>
+
+            <rect x="535" y="185" width="265" height="64" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="3" />
+            <text x="550" y="210" font-family="var(--font-headline)" font-size="14" font-weight="700" fill="var(--on-surface)">DEM · DEM · DER · DEN (+n)</text>
+            <text x="550" y="231" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">einem · einem · einer · — (+n)</text>
+          </svg>
+        `;
+      } else {
+        vizContent = `
+          <svg viewBox="0 0 820 240" width="100%" role="img" aria-label="Perfekt Auxiliary and Partizip II Flowchart">
+            <rect x="20" y="20" width="200" height="72" fill="var(--primary)" stroke="var(--outline)" stroke-width="3" />
+            <text x="35" y="48" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-primary)">STEP 1: AUXILIARY</text>
+            <text x="35" y="70" font-family="var(--font-body)" font-size="13" fill="var(--on-primary)">Motion A→B or State Change?</text>
+
+            <line x1="220" y1="42" x2="290" y2="42" stroke="var(--outline)" stroke-width="3" />
+            <text x="255" y="34" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-surface)">YES</text>
+            <rect x="290" y="15" width="220" height="54" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="3" />
+            <text x="305" y="38" font-family="var(--font-headline)" font-size="14" font-weight="700" fill="var(--on-tertiary)">SEIN (ist / sind)</text>
+            <text x="305" y="56" font-family="var(--font-body)" font-size="12" fill="var(--on-tertiary)">gehen, fahren, fliegen, ankommen</text>
+
+            <line x1="120" y1="92" x2="120" y2="145" stroke="var(--outline)" stroke-width="3" />
+            <line x1="120" y1="145" x2="290" y2="145" stroke="var(--outline)" stroke-width="3" />
+            <text x="205" y="137" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-surface)">NO (Default 90%)</text>
+            <rect x="290" y="118" width="220" height="54" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3" />
+            <text x="305" y="141" font-family="var(--font-headline)" font-size="14" font-weight="700" fill="var(--on-primary-container)">HABEN (hat / haben)</text>
+            <text x="305" y="159" font-family="var(--font-body)" font-size="12" fill="var(--on-primary-container)">machen, essen, anrufen, telefonieren</text>
+
+            <rect x="545" y="15" width="255" height="198" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3" />
+            <text x="560" y="40" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-surface-variant)">STEP 2: PARTIZIP II AT END</text>
+            <text x="560" y="68" font-family="var(--font-body)" font-size="12" font-weight="700" fill="var(--on-surface)">• Regular: ge-...-t (gemacht)</text>
+            <text x="560" y="96" font-family="var(--font-body)" font-size="12" font-weight="700" fill="var(--on-surface)">• Irregular: ge-...-en (geschrieben)</text>
+            <text x="560" y="124" font-family="var(--font-body)" font-size="12" font-weight="700" fill="var(--on-surface)">• Separable: pre+ge-... (eingekauft)</text>
+            <text x="560" y="152" font-family="var(--font-body)" font-size="12" font-weight="700" fill="var(--on-surface)">• -ieren: NO ge- (telefoniert)</text>
+            <text x="560" y="180" font-family="var(--font-body)" font-size="12" font-weight="700" fill="var(--on-surface)">• be-/ver-/er-: NO ge- (bekommen)</text>
+          </svg>
+        `;
+      }
+
+      // Concept Mind Map for current module
+      const mm = mod.mindMap;
+      const selId = appState.selectedMindNode || mm.branches[0].id;
+      const activeBranch = mm.branches.find(b => b.id === selId) || mm.branches[0];
+      const coords = [
+        { x: 165, y: 55 },
+        { x: 655, y: 55 },
+        { x: 165, y: 205 },
+        { x: 655, y: 205 }
+      ];
+
+      return `
+        <div style="display:grid; gap: var(--space-lg);">
+          <div class="diagram-stage">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-md);">
+              <h3 style="margin:0; font-family:var(--font-headline);">Interactive Grammar Architecture Flowcharts</h3>
+              <div style="display:flex; flex-wrap:wrap; gap:var(--space-xs);">
+                <button type="button" class="btn ${mode === `v2` ? `btn-active` : ``}" onclick="setDiagramMode('v2')">V2 &amp; Satzklammer</button>
+                <button type="button" class="btn ${mode === `cases` ? `btn-active` : ``}" onclick="setDiagramMode('cases')">Case Decision Tree</button>
+                <button type="button" class="btn ${mode === `perfekt` ? `btn-active` : ``}" onclick="setDiagramMode('perfekt')">Perfekt Flowchart</button>
+              </div>
+            </div>
+            ${vizContent}
+          </div>
+
+          <div class="diagram-stage">
+            <h3 style="margin:0 0 var(--space-sm) 0; font-family:var(--font-headline);">Module ${mod.id} Concept Mind Map (Click any node to inspect)</h3>
+            <svg viewBox="0 0 820 260" width="100%" role="img" aria-label="Concept Mind Map for Module ${mod.id}">
+              ${mm.branches.map((b, idx) => {
+                const c = coords[idx];
+                const isSel = b.id === activeBranch.id;
+                return `
+                  <line x1="410" y1="130" x2="${c.x}" y2="${c.y}" stroke="var(--outline)" stroke-width="3" />
+                  <g style="cursor:pointer;" onclick="selectMindNode('${b.id}')" tabindex="0" role="button" aria-label="Inspect ${b.label}">
+                    <rect x="${c.x - 135}" y="${c.y - 32}" width="270" height="64" fill="${isSel ? `var(--primary-container)` : `var(--surface-container-low)`}" stroke="var(--outline)" stroke-width="3" />
+                    <text x="${c.x}" y="${c.y + 6}" text-anchor="middle" font-family="var(--font-headline)" font-size="15" font-weight="700" fill="var(--on-surface)">${b.label}</text>
+                  </g>
+                `;
+              }).join(``)}
+              <rect x="295" y="96" width="230" height="68" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="3" />
+              <text x="410" y="135" text-anchor="middle" font-family="var(--font-headline)" font-size="16" font-weight="700" fill="var(--on-tertiary)">${mm.center}</text>
+            </svg>
+            <div class="node-detail-panel">
+              <strong style="font-family:var(--font-headline); text-transform:uppercase; font-size:0.85rem;">Selected Node: ${activeBranch.label}</strong>
+              <p style="margin: var(--space-xs) 0 0 0;">${activeBranch.detail}</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 5. MODULE RENDERERS
+    // =========================================================================
+    function renderTheoryHTML(mod) {
+      return `
+        <div class="theory-grid">
+          ${mod.grammarTables.map(t => `
+            <div class="theory-card">
+              <h3>${t.title}</h3>
+              <p style="margin:0 0 var(--space-sm) 0; font-size:0.875rem; color:var(--on-surface-variant);">${t.note}</p>
+              <div style="overflow-x:auto;">
+                <table class="grammar-table">
+                  <thead>
+                    <tr>${t.headers.map(h => `<th>${h}</th>`).join(``)}</tr>
+                  </thead>
+                  <tbody>
+                    ${t.rows.map(r => `<tr>${r.map((cell, ci) => `<td>${ci === 0 ? `<strong>${cell}</strong>` : cell}</td>`).join(``)}</tr>`).join(``)}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `).join(``)}
+        </div>
+        <div class="callout-rule">
+          <strong>Core Grammar Rule:</strong> ${mod.ruleCallout}
+        </div>
+      `;
+    }
+
+    function renderCaseStudyHTML(mod) {
+      const cs = mod.caseStudy;
+      const showEn = appState.showCaseEn !== false;
+      return `
+        <div class="quiz-card">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); border-bottom:var(--border-thick); padding-bottom:var(--space-sm);">
+            <div>
+              <h3 style="margin:0; font-family:var(--font-headline);">${cs.title}</h3>
+              <p style="margin:4px 0 0 0; color:var(--on-surface-variant); font-size:0.875rem;">${cs.context}</p>
+            </div>
+            <button type="button" class="btn" onclick="toggleCaseTranslation()">${showEn ? `Hide English Translation` : `Show English Translation`}</button>
+          </div>
+          <div>
+            ${cs.turns.map(t => `
+              <div class="dialogue-turn">
+                <div class="dialogue-speaker ${t.alt ? `alt` : ``}">${t.sp}</div>
+                <div>
+                  <div class="dialogue-de">${t.de}</div>
+                  ${showEn ? `<div class="dialogue-en">${t.en}</div>` : ``}
+                  <span class="dialogue-note">${t.tag}</span>
+                </div>
+              </div>
+            `).join(``)}
+          </div>
+          <div class="callout-rule">
+            ${cs.clinicalNote}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderFlashcardsHTML(mod) {
+      const cards = mod.flashcards;
+      if (currentCardIdx >= cards.length) currentCardIdx = 0;
+      const card = cards[currentCardIdx];
+      const key = `m${mod.id}_c${currentCardIdx}`;
+      const isKnown = !!appState.flashcardKnown[key];
+      const knownCount = cards.filter((_, idx) => appState.flashcardKnown[`m${mod.id}_c${idx}`]).length;
+
+      return `
+        <div class="flashcard-wrap">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+            <span class="tag tag-yellow">Card ${currentCardIdx + 1} of ${cards.length} · Module Mastered: ${knownCount}/${cards.length}</span>
+            <div style="display:flex; gap:var(--space-xs);">
+              <button type="button" class="btn" onclick="prevFlashcard(${cards.length})">Prev</button>
+              <button type="button" class="btn" onclick="nextFlashcard(${cards.length})">Next</button>
+            </div>
+          </div>
+          <div class="flashcard-stage">
+            <div class="flashcard-inner ${isCardFlipped ? `is-flipped` : ``}" onclick="flipFlashcard()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();flipFlashcard();}" tabindex="0" role="button" aria-label="Flip flashcard">
+              <div class="flashcard-face">
+                <span class="tag">German Prompt (Click or Press Space to Flip)</span>
+                <div class="fc-term">${card.de}</div>
+                <span class="tag ${isKnown ? `tag-blue` : ``}">${isKnown ? `Marked as Mastered` : `Needs Review`}</span>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <span class="tag">English Meaning &amp; Grammar Key</span>
+                <div class="fc-term">${card.en}</div>
+                <p style="margin:0; font-weight:600;">Grammar Note: ${card.note}</p>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+            <button type="button" class="btn btn-primary" onclick="flipFlashcard()">Flip Card</button>
+            <button type="button" class="btn ${isKnown ? `btn-blue` : ``}" onclick="toggleCardMastery('${key}')">${isKnown ? `Mastered (Unmark)` : `Mark as Mastered`}</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderModuleQuizHTML(mod) {
+      const qs = mod.quiz;
+      let answered = 0;
+      let correct = 0;
+      qs.forEach((q, idx) => {
+        const key = `m${mod.id}_q${idx}`;
+        if (appState.quizAnswers[key] !== undefined) {
+          answered++;
+          if (appState.quizAnswers[key] === q.ans) correct++;
+        }
+      });
+
+      return `
+        <div style="display:grid; gap:var(--space-md);">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); border-bottom:var(--border-thick); padding-bottom:var(--space-sm);">
+            <div>
+              <strong style="font-family:var(--font-headline); font-size:1.125rem;">Board-Style Diagnostic Quiz (${qs.length} Questions)</strong>
+              <div style="font-size:0.875rem; color:var(--on-surface-variant);">Score: ${correct} / ${qs.length} correct (${answered} answered)</div>
+            </div>
+            <button type="button" class="btn" onclick="resetModuleQuiz(${mod.id})">Retry Module Quiz</button>
+          </div>
+          ${qs.map((q, idx) => {
+            const key = `m${mod.id}_q${idx}`;
+            const userAns = appState.quizAnswers[key];
+            const hasAns = userAns !== undefined;
+            const isRight = hasAns && userAns === q.ans;
+            return `
+              <div class="quiz-card">
+                <div style="font-weight:700;"><span class="tag tag-yellow" style="margin-right:6px;">Q${idx + 1}</span> ${q.q}</div>
+                <div class="quiz-options">
+                  ${q.opts.map((opt, oi) => {
+                    let cls = `quiz-opt`;
+                    if (hasAns) {
+                      if (oi === q.ans) cls += ` is-correct`;
+                      else if (oi === userAns) cls += ` is-wrong`;
+                    }
+                    return `<button type="button" class="${cls}" ${hasAns ? `disabled` : ``} onclick="answerModuleQuiz(${mod.id}, ${idx}, ${oi})"><span><strong>${String.fromCharCode(65 + oi)}.</strong></span><span>${opt}</span></button>`;
+                  }).join(``)}
+                </div>
+                ${hasAns ? `
+                  <div class="rationale-box ${isRight ? `` : `wrong`}">
+                    <strong>${isRight ? `Correct!` : `Incorrect — Correct answer is ${String.fromCharCode(65 + q.ans)}.`}</strong> ${q.rat}
+                  </div>
+                ` : ``}
+              </div>
+            `;
+          }).join(``)}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 6. PROGRESS DASHBOARD & 50-Q CUMULATIVE MASTER EXAM RENDERERS
+    // =========================================================================
+    function renderDashboardView() {
+      const bars = MODULES.map(m => {
+        let mCorrect = 0;
+        m.quiz.forEach((q, qi) => {
+          if (appState.quizAnswers[`m${m.id}_q${qi}`] === q.ans) mCorrect++;
+        });
+        const pct = Math.round((mCorrect / m.quiz.length) * 100);
+        const isDone = appState.completedMods.includes(m.id);
+        return `
+          <div style="display:grid; grid-template-columns: 150px minmax(0,1fr) 70px; gap:var(--space-sm); align-items:center;">
+            <button type="button" class="btn" style="min-height:36px; padding:4px 8px; justify-content:flex-start;" onclick="selectModule(${m.id}); switchTopMode('course');">${m.code} ${isDone ? `✓` : ``}</button>
+            <div class="bar-track" aria-label="Module ${m.id} quiz mastery ${pct}%">
+              <div class="bar-fill" style="width:${pct}%;"></div>
+            </div>
+            <span style="font-family:var(--font-label); font-weight:700; text-align:right;">${pct}%</span>
+          </div>
+        `;
+      }).join(``);
+
+      return `
+        <div style="display:grid; gap:var(--space-lg);">
+          <div class="section-open accent-blue">
+            <div class="kicker-row">
+              <span class="kicker">Analytics &amp; Architecture</span>
+              <span class="kicker kicker-blue">12-Module Progress Matrix</span>
+            </div>
+            <h2 class="module-title">German A1 Mastery Breakdown</h2>
+            <p style="margin:0 0 var(--space-md) 0; color:var(--on-surface-variant);">Track quiz mastery across all 12 sequential modules. Click any module code button to jump directly into that module.</p>
+            <div style="display:grid; gap:var(--space-sm);">
+              ${bars}
+            </div>
+          </div>
+
+          <div class="section-open accent-yellow">
+            <h2 class="module-title">Master A1 Grammar Synthesis Matrix</h2>
+            <div style="overflow-x:auto;">
+              <table class="grammar-table">
+                <thead>
+                  <tr><th>Case / Feature</th><th>Maskulin (der)</th><th>Neutrum (das)</th><th>Feminin (die)</th><th>Plural (die)</th><th>Key Triggers</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Nominativ</strong></td><td>der / ein / kein</td><td>das / ein / kein</td><td>die / eine / keine</td><td>die / — / keine</td><td>Subject, sein, heißen, werden</td></tr>
+                  <tr><td><strong>Akkusativ</strong></td><td><span class="de-highlight">den / einen / keinen</span></td><td>das / ein / kein</td><td>die / eine / keine</td><td>die / — / keine</td><td>haben, brauchen, suchen, essen, für, ohne, es gibt</td></tr>
+                  <tr><td><strong>Dativ</strong></td><td><span class="de-highlight">dem / einem / keinem</span></td><td><span class="de-highlight">dem / einem / keinem</span></td><td><span class="de-highlight">der / einer / keiner</span></td><td><span class="de-highlight">den + -n / — + -n</span></td><td>mit, bei, zu, nach, aus, von, vor, in (Wo?), gefallen, passen, helfen</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderExamView() {
+      let answeredCount = 0;
+      let score = 0;
+      const catStats = {};
+
+      EXAM_QUESTIONS.forEach(q => {
+        if (!catStats[q.cat]) catStats[q.cat] = { total: 0, right: 0 };
+        catStats[q.cat].total++;
+        const ans = appState.examAnswers[`e${q.id}`];
+        if (ans !== undefined) {
+          answeredCount++;
+          if (ans === q.ans) {
+            score++;
+            catStats[q.cat].right++;
+          }
+        }
+      });
+
+      const pct = Math.round((score / EXAM_QUESTIONS.length) * 100);
+      const passed = pct >= 60;
+
+      return `
+        <div class="section-open accent-red">
+          <div class="module-header-top">
+            <div>
+              <div class="kicker-row">
+                <span class="kicker">Cumulative Assessment</span>
+                <span class="kicker kicker-blue">50 Questions · Modules 01–12</span>
+              </div>
+              <h2 class="module-title">German A1 Master Final Examination</h2>
+              <p style="margin:0; color:var(--on-surface-variant);">Simulates Goethe-Zertifikat A1 / TELC A1 grammatical competence. Complete all 50 items and click Submit Exam for your diagnostic score report (Pass ≥ 60% / 30 correct).</p>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+              ${!appState.examSubmitted ? `<button type="button" class="btn btn-primary" onclick="submitMasterExam()">Submit Exam (${answeredCount}/50)</button>` : ``}
+              <button type="button" class="btn" onclick="resetMasterExam()">Reset Exam</button>
+            </div>
+          </div>
+
+          ${appState.examSubmitted ? `
+            <div class="block" style="margin-bottom:var(--space-lg); background:${passed ? `var(--positive-bg)` : `var(--warning-bg)`};">
+              <h3 style="margin:0 0 var(--space-xs) 0; font-family:var(--font-headline); font-size:1.5rem;">
+                Final Score: ${score} / 50 (${pct}%) — ${passed ? `PASSED (CEFR A1 Certified Readiness)` : `NEEDS REVIEW (< 60% Threshold)`}
+              </h3>
+              <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); margin-top:var(--space-sm);">
+                ${Object.keys(catStats).map(cat => `<span class="tag">${cat}: ${catStats[cat].right}/${catStats[cat].total}</span>`).join(``)}
+              </div>
+            </div>
+          ` : ``}
+
+          <div style="display:grid; gap:var(--space-md);">
+            ${EXAM_QUESTIONS.map(q => {
+              const userAns = appState.examAnswers[`e${q.id}`];
+              const submitted = !!appState.examSubmitted;
+              const isRight = submitted && userAns === q.ans;
+              return `
+                <div class="quiz-card">
+                  <div style="display:flex; justify-content:space-between; gap:var(--space-sm); align-items:center;">
+                    <span class="tag tag-yellow">Exam Q${q.id} / 50</span>
+                    <span class="tag">${q.cat}</span>
+                  </div>
+                  <div style="font-weight:700;">${q.q}</div>
+                  <div class="quiz-options">
+                    ${q.opts.map((opt, oi) => {
+                      let cls = `quiz-opt`;
+                      if (submitted) {
+                        if (oi === q.ans) cls += ` is-correct`;
+                        else if (oi === userAns) cls += ` is-wrong`;
+                      } else if (userAns === oi) {
+                        cls += ` is-selected`;
+                      }
+                      return `<button type="button" class="${cls}" ${submitted ? `disabled` : ``} onclick="answerExam(${q.id}, ${oi})"><span><strong>${String.fromCharCode(65 + oi)}.</strong></span><span>${opt}</span></button>`;
+                    }).join(``)}
+                  </div>
+                  ${submitted ? `
+                    <div class="rationale-box ${isRight ? `` : `wrong`}">
+                      <strong>${isRight ? `Correct!` : `Correct answer: ${String.fromCharCode(65 + q.ans)}.`}</strong> ${q.rat}
+                    </div>
+                  ` : ``}
+                </div>
+              `;
+            }).join(``)}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 7. MAIN RENDER ORCHESTRATOR
+    // =========================================================================
+    function updateKPIs() {
+      const doneCount = appState.completedMods.length;
+      const masteryPct = Math.round((doneCount / 12) * 100);
+      const elMast = document.getElementById('kpi-mastery');
+      const elMastSub = document.getElementById('kpi-mastery-sub');
+      if (elMast) elMast.textContent = `${masteryPct}%`;
+      if (elMastSub) elMastSub.textContent = `${doneCount} of 12 modules completed`;
+
+      let totalAns = 0;
+      let totalRight = 0;
+      MODULES.forEach(m => {
+        m.quiz.forEach((q, qi) => {
+          const val = appState.quizAnswers[`m${m.id}_q${qi}`];
+          if (val !== undefined) {
+            totalAns++;
+            if (val === q.ans) totalRight++;
+          }
+        });
+      });
+      const accPct = totalAns > 0 ? Math.round((totalRight / totalAns) * 100) : 0;
+      const elQuiz = document.getElementById('kpi-quiz-acc');
+      const elQuizSub = document.getElementById('kpi-quiz-sub');
+      if (elQuiz) elQuiz.textContent = `${accPct}%`;
+      if (elQuizSub) elQuizSub.textContent = `${totalAns} / 120 questions answered`;
+
+      const knownTotal = Object.keys(appState.flashcardKnown).filter(k => appState.flashcardKnown[k]).length;
+      const elCards = document.getElementById('kpi-cards');
+      if (elCards) elCards.textContent = `${knownTotal} / 96`;
+
+      const elExam = document.getElementById('kpi-exam');
+      const elExamSub = document.getElementById('kpi-exam-sub');
+      if (elExam && elExamSub) {
+        if (appState.examSubmitted) {
+          let exScore = 0;
+          EXAM_QUESTIONS.forEach(q => {
+            if (appState.examAnswers[`e${q.id}`] === q.ans) exScore++;
+          });
+          const exPct = Math.round((exScore / 50) * 100);
+          elExam.textContent = `${exPct}%`;
+          elExamSub.textContent = `${exScore}/50 (${exPct >= 60 ? `Passed` : `Needs Review`})`;
+        } else {
+          const exAns = Object.keys(appState.examAnswers).length;
+          elExam.textContent = exAns > 0 ? `${exAns}/50` : `—`;
+          elExamSub.textContent = `50 questions · Pass ≥ 60% (30/50)`;
+        }
+      }
+    }
+
+    function renderApp() {
+      updateKPIs();
+
+      // Top buttons active state
+      const bCourse = document.getElementById('btn-view-course');
+      const bDash = document.getElementById('btn-view-dashboard');
+      const bExam = document.getElementById('btn-view-exam');
+      if (bCourse) bCourse.className = `btn ${appState.topMode === `course` ? `btn-primary` : ``}`;
+      if (bDash) bDash.className = `btn ${appState.topMode === `dashboard` ? `btn-primary` : ``}`;
+      if (bExam) bExam.className = `btn ${appState.topMode === `exam` ? `btn-primary` : `btn-blue`}`;
+
+      const main = document.getElementById('main-container');
+      if (!main) return;
+
+      if (appState.topMode === `dashboard`) {
+        main.innerHTML = renderDashboardView();
+        return;
+      }
+      if (appState.topMode === `exam`) {
+        main.innerHTML = renderExamView();
+        return;
+      }
+
+      // Course Mode (Sequential 12-Module Sidebar + Workspace)
+      const mod = MODULES.find(m => m.id === appState.currentModId) || MODULES[0];
+      const isCompleted = appState.completedMods.includes(mod.id);
+      const tab = appState.subTab || `theory`;
+
+      let tabBody = ``;
+      if (tab === `theory`) tabBody = renderTheoryHTML(mod);
+      else if (tab === `diagram`) tabBody = renderDiagramHTML(mod);
+      else if (tab === `case`) tabBody = renderCaseStudyHTML(mod);
+      else if (tab === `cards`) tabBody = renderFlashcardsHTML(mod);
+      else if (tab === `quiz`) tabBody = renderModuleQuizHTML(mod);
+
+      main.innerHTML = `
+        <div class="page-grid">
+          <aside class="module-rail" aria-label="12-Module Sequential Curriculum">
+            <div class="rail-header">
+              <h2 class="rail-title">Modules 01–12</h2>
+              <span class="tag tag-yellow">${appState.completedMods.length}/12 Done</span>
+            </div>
+            ${MODULES.map(m => {
+              const active = m.id === mod.id;
+              const done = appState.completedMods.includes(m.id);
+              return `
+                <button type="button" class="mod-nav-btn ${active ? `is-active` : ``}" onclick="selectModule(${m.id})">
+                  <span class="mod-num">${m.code}</span>
+                  <span class="mod-meta">
+                    <span class="mod-name">${m.title}</span>
+                    <span class="mod-sub">${m.themes}</span>
+                  </span>
+                  <span class="mod-status ${done ? `done` : ``}">${done ? `DONE` : `OPEN`}</span>
+                </button>
+              `;
+            }).join(``)}
+          </aside>
+
+          <div class="workspace">
+            <section class="section-open ${mod.accent}">
+              <div class="module-header-top">
+                <div>
+                  <div class="kicker-row">
+                    <span class="kicker">${mod.code} · Module ${mod.id} of 12</span>
+                    <span class="tag">${mod.themes}</span>
+                  </div>
+                  <h2 class="module-title">${mod.title}</h2>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:var(--space-xs);">
+                  <button type="button" class="btn" ${mod.id === 1 ? `disabled` : ``} onclick="selectModule(${mod.id - 1})">← Prev</button>
+                  <button type="button" class="btn ${isCompleted ? `btn-blue` : `btn-primary`}" onclick="toggleModuleComplete(${mod.id})">${isCompleted ? `Completed ✓` : `Mark Complete`}</button>
+                  <button type="button" class="btn" ${mod.id === 12 ? `disabled` : ``} onclick="selectModule(${mod.id + 1})">Next →</button>
+                </div>
+              </div>
+
+              <div class="subtab-bar" role="tablist" aria-label="Module Sections">
+                <button type="button" role="tab" aria-selected="${tab === `theory`}" class="btn ${tab === `theory` ? `btn-active` : ``}" onclick="switchSubTab('theory')">1. Grammar Theory</button>
+                <button type="button" role="tab" aria-selected="${tab === `diagram`}" class="btn ${tab === `diagram` ? `btn-active` : ``}" onclick="switchSubTab('diagram')">2. Diagrams &amp; Mind Map</button>
+                <button type="button" role="tab" aria-selected="${tab === `case`}" class="btn ${tab === `case` ? `btn-active` : ``}" onclick="switchSubTab('case')">3. Dialogue Case Study</button>
+                <button type="button" role="tab" aria-selected="${tab === `cards`}" class="btn ${tab === `cards` ? `btn-active` : ``}" onclick="switchSubTab('cards')">4. Flip Flashcards (8)</button>
+                <button type="button" role="tab" aria-selected="${tab === `quiz`}" class="btn ${tab === `quiz` ? `btn-active` : ``}" onclick="switchSubTab('quiz')">5. Board Quiz (10 Qs)</button>
+              </div>
+
+              <div>${tabBody}</div>
+            </section>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 8. HOISTED EVENT HANDLERS (ALL FUNCTION DECLARATIONS)
+    // =========================================================================
+    function switchTopMode(mode) {
+      appState.topMode = mode;
+      saveState();
+      renderApp();
+    }
+
+    function selectModule(modId) {
+      if (modId < 1 || modId > 12) return;
+      appState.currentModId = modId;
+      appState.selectedMindNode = null;
+      currentCardIdx = 0;
+      isCardFlipped = false;
+      saveState();
+      renderApp();
+    }
+
+    function switchSubTab(tab) {
+      appState.subTab = tab;
+      saveState();
+      renderApp();
+    }
+
+    function toggleModuleComplete(modId) {
+      const idx = appState.completedMods.indexOf(modId);
+      if (idx >= 0) appState.completedMods.splice(idx, 1);
+      else appState.completedMods.push(modId);
+      saveState();
+      renderApp();
+    }
+
+    function setDiagramMode(mode) {
+      appState.activeDiagramMode = mode;
+      saveState();
+      renderApp();
+    }
+
+    function setV2Preset(val) {
+      appState.activeSentencePreset = Number(val);
+      saveState();
+      renderApp();
+    }
+
+    function selectMindNode(nodeId) {
+      appState.selectedMindNode = nodeId;
+      saveState();
+      renderApp();
+    }
+
+    function toggleCaseTranslation() {
+      appState.showCaseEn = !appState.showCaseEn;
+      saveState();
+      renderApp();
+    }
+
+    function flipFlashcard() {
+      isCardFlipped = !isCardFlipped;
+      renderApp();
+    }
+
+    function nextFlashcard(total) {
+      currentCardIdx = (currentCardIdx + 1) % total;
+      isCardFlipped = false;
+      renderApp();
+    }
+
+    function prevFlashcard(total) {
+      currentCardIdx = (currentCardIdx - 1 + total) % total;
+      isCardFlipped = false;
+      renderApp();
+    }
+
+    function toggleCardMastery(key) {
+      appState.flashcardKnown[key] = !appState.flashcardKnown[key];
+      saveState();
+      renderApp();
+    }
+
+    function answerModuleQuiz(modId, qIdx, optIdx) {
+      appState.quizAnswers[`m${modId}_q${qIdx}`] = optIdx;
+      saveState();
+      renderApp();
+    }
+
+    function resetModuleQuiz(modId) {
+      const mod = MODULES.find(m => m.id === modId);
+      if (mod) {
+        mod.quiz.forEach((_, idx) => {
+          delete appState.quizAnswers[`m${modId}_q${idx}`];
+        });
+      }
+      saveState();
+      renderApp();
+    }
+
+    function answerExam(qId, optIdx) {
+      if (appState.examSubmitted) return;
+      appState.examAnswers[`e${qId}`] = optIdx;
+      saveState();
+      renderApp();
+    }
+
+    function submitMasterExam() {
+      appState.examSubmitted = true;
+      saveState();
+      renderApp();
+    }
+
+    function resetMasterExam() {
+      appState.examAnswers = {};
+      appState.examSubmitted = false;
+      saveState();
+      renderApp();
+    }
+
+    function handleResetProgress(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirm Reset?`;
+        setTimeout(() => {
+          if (btn && btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Reset Progress`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset Progress`;
+      appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      currentCardIdx = 0;
+      isCardFlipped = false;
+      saveState();
+      renderApp();
+    }
+
+    // =========================================================================
+    // 9. INITIALIZATION
+    // =========================================================================
+    async function initApp() {
+      await loadState();
+      renderApp();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+
+    // Offline/PWA registration. The app remains fully usable if registration is unavailable.
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+    }
+  </script>
+</body>
+</html>
